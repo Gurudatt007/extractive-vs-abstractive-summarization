@@ -1,0 +1,137 @@
+"""Factual consistency in the style of SummaC-ZS (Laban et al., 2022), reimplemented.
+
+For each summary sentence we take the best (entailment - contradiction) score over
+all source chunks, then average over the summary's sentences. Scores range from -1
+to 1, and higher means more consistent with the article. A summary is "flagged" if
+any of its sentences scores below 0 (no chunk of the article supports it more than
+it contradicts it).
+
+We reimplement it rather than use the summac package because that package pins
+older library versions that clash with the transformers version used for LED.
+
+Usage (run from the project root, after all systems have written outputs/*.jsonl):
+    python src/factuality.py --systems led bilstm lead_k tfidf oracle --n 200
+"""
+import argparse
+import csv
+import json
+import os
+import random
+import sys
+
+import nltk
+import torch
+from tqdm import tqdm
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "abstractive"))
+from common import get_test_ids, load_pubmed, mixed_precision_dtype  # noqa: E402
+
+NLI_MODEL = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+SUBSET_SEED = 1  # same factuality subset for every system
+
+
+def split_sentences(text):
+    return [s for s in nltk.sent_tokenize(text.replace("\n", " ")) if s.strip()]
+
+
+def label_index(config, name):
+    for idx, label in config.id2label.items():
+        if name in label.lower():
+            return int(idx)
+    raise ValueError(f"No '{name}' label in {config.id2label}")
+
+
+class SummaCZS:
+    def __init__(self, model_name=NLI_MODEL, block_size=3, batch_size=32):
+        self.tok = AutoTokenizer.from_pretrained(model_name)
+        self.model = AutoModelForSequenceClassification.from_pretrained(model_name).cuda().eval()
+        self.ent = label_index(self.model.config, "entail")
+        self.con = label_index(self.model.config, "contra")
+        self.block_size = block_size
+        self.batch_size = batch_size
+        self.dtype = mixed_precision_dtype()
+
+    @torch.inference_mode()
+    def _nli(self, premises, hypotheses):
+        out = []
+        for i in range(0, len(premises), self.batch_size):
+            enc = self.tok(premises[i:i + self.batch_size], hypotheses[i:i + self.batch_size],
+                           truncation="only_first", max_length=512, padding=True,
+                           return_tensors="pt").to("cuda")
+            with torch.autocast("cuda", dtype=self.dtype):
+                logits = self.model(**enc).logits
+            out.append(logits.float().softmax(-1).cpu())
+        return torch.cat(out)
+
+    def score(self, source, summary):
+        src = split_sentences(source)
+        summ = split_sentences(summary)
+        if not src or not summ:
+            return {"summac": 0.0, "min_sentence": 0.0, "flagged": True, "sentence_scores": []}
+        chunks = [" ".join(src[i:i + self.block_size]) for i in range(0, len(src), self.block_size)]
+        premises = [c for _ in summ for c in chunks]
+        hypotheses = [s for s in summ for _ in chunks]
+        probs = self._nli(premises, hypotheses)
+        scores = (probs[:, self.ent] - probs[:, self.con]).view(len(summ), len(chunks))
+        per_sentence = scores.max(dim=1).values
+        return {
+            "summac": per_sentence.mean().item(),
+            "min_sentence": per_sentence.min().item(),
+            "flagged": bool((per_sentence < 0).any()),
+            "sentence_scores": [round(x, 4) for x in per_sentence.tolist()],
+        }
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--systems", nargs="+", required=True, help="names of outputs/<name>.jsonl")
+    p.add_argument("--n", type=int, default=200, help="articles scored per system")
+    p.add_argument("--block_size", type=int, default=3, help="source sentences per chunk")
+    p.add_argument("--batch_size", type=int, default=32)
+    args = p.parse_args()
+
+    nltk.download("punkt", quiet=True)
+    nltk.download("punkt_tab", quiet=True)
+
+    ds = load_pubmed("test")
+    test_ids = get_test_ids(test_size=len(ds))
+    subset = sorted(random.Random(SUBSET_SEED).sample(test_ids, min(args.n, len(test_ids))))
+    scorer = SummaCZS(block_size=args.block_size, batch_size=args.batch_size)
+    os.makedirs("results", exist_ok=True)
+
+    rows = []
+    for system in args.systems:
+        with open(f"outputs/{system}.jsonl") as f:
+            preds = {r["id"]: r["summary"] for r in map(json.loads, f) if r}
+        missing = [i for i in subset if i not in preds]
+        if missing:
+            print(f"[skip] {system}: {len(missing)} subset articles missing from outputs/{system}.jsonl")
+            continue
+
+        per_article = []
+        for i in tqdm(subset, desc=f"SummaC {system}"):
+            r = scorer.score(ds[i]["article"], preds[i])
+            per_article.append({"id": i, **r})
+        with open(f"results/summac_{system}.jsonl", "w") as f:
+            for r in per_article:
+                f.write(json.dumps(r) + "\n")
+
+        n = len(per_article)
+        rows.append({
+            "system": system,
+            "n": n,
+            "summac_mean": round(sum(r["summac"] for r in per_article) / n, 4),
+            "pct_flagged": round(100 * sum(r["flagged"] for r in per_article) / n, 1),
+        })
+        print(rows[-1])
+
+    with open("results/summac.csv", "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["system", "n", "summac_mean", "pct_flagged"])
+        writer.writeheader()
+        writer.writerows(rows)
+    print("Wrote results/summac.csv")
+
+
+if __name__ == "__main__":
+    main()

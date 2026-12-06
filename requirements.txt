@@ -1,0 +1,12 @@
+# Install PyTorch with CUDA FIRST (see README), then: pip install -r requirements.txt
+transformers>=4.46,<5.0
+datasets>=2.19,<4.0
+accelerate>=0.26
+rouge-score
+nltk
+bert-score
+sentencepiece
+scikit-learn
+tqdm
+# optional, enables --optim adamw_bnb_8bit to save GPU memory
+# bitsandbytes

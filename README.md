@@ -1,0 +1,131 @@
+# Extractive vs. Abstractive Summarization of Biomedical Research Articles
+
+NLP course project. We train and compare two neural approaches to summarizing PubMed
+research articles: an **extractive** model (frozen SciBERT sentence embeddings + BiLSTM
+sentence ranker) and an **abstractive** model (fine-tuned Longformer Encoder-Decoder, LED).
+Both are evaluated on the same test set for summary quality (ROUGE, BERTScore),
+conciseness (length, compression, repetition) and factual consistency (SummaC-style
+NLI scoring + manual annotation).
+
+| | Owner | Scope |
+|---|---|---|
+| Person 1 | Extractive | SciBERT + BiLSTM, baselines (Lead-k, TF-IDF, oracle), `metrics.py` |
+| Person 2 | Abstractive | LED fine-tuning + decoding, `factuality.py`, `annotation.py` |
+
+## Project structure
+
+```
+├── data/
+│   ├── test_ids.json          # SHARED: indices of the 500 test articles
+│   ├── emb/                   # P1: cached SciBERT embeddings (git-ignored)
+│   └── oracle/                # P1: oracle labels (git-ignored)
+├── src/
+│   ├── data.py                # P1: loading + sentence splitting
+│   ├── baselines.py           # P1: lead_k, tfidf, oracle
+│   ├── extractive/            # P1: embed.py, oracle.py, model.py, train.py, predict.py
+│   ├── abstractive/           # P2: common.py, check_gpu.py, train_led.py, generate.py
+│   ├── metrics.py             # P1: ROUGE, BERTScore, length stats for all systems
+│   ├── factuality.py          # P2: SummaC-ZS for all systems
+│   └── annotation.py          # P2: blinded manual annotation
+├── checkpoints/               # model weights (git-ignored)
+├── outputs/                   # <system>.jsonl, one per system
+│   └── sweep/                 # LED decoding experiments
+├── annotation/                # created by annotation.py
+└── results/                   # metrics.csv, summac.csv, figures
+```
+
+Each person edits only their own files. Model weights and embeddings are never committed.
+
+## Setup
+
+Python 3.10–3.12 and an NVIDIA GPU (or a Kaggle/Colab notebook).
+
+```bash
+python -m venv .venv
+# Windows:  .venv\Scripts\activate
+# Mac/Linux: source .venv/bin/activate
+
+# 1) PyTorch with CUDA (pick your CUDA version at https://pytorch.org/get-started/locally/)
+pip install torch --index-url https://download.pytorch.org/whl/cu121
+
+# 2) Everything else
+pip install -r requirements.txt
+python -c "import nltk; nltk.download('punkt'); nltk.download('punkt_tab')"
+
+# 3) Check the GPU is visible
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+Run every command from the repository root.
+
+## Shared conventions
+
+- **Dataset:** `ccdv/pubmed-summarization`, config `"document"` (fields `article`, `abstract`).
+- **Article ID:** integer index in the HF test split.
+- **Test set:** 500 articles, `sorted(random.Random(42).sample(range(len(test)), 500))`,
+  stored in `data/test_ids.json` (committed). If the file exists, load it; never regenerate it.
+- **Training subsets:** `train.shuffle(seed=42).select(range(N))` with N = 10,000 (extractive)
+  and N = 5,000 (abstractive). All tuning is done on the validation split, never on test.
+- **Output format:** `outputs/<system>.jsonl`, one line per test article:
+  `{"id": 1234, "summary": "..."}`. Systems: `lead_k`, `tfidf`, `oracle`, `bilstm`, `led`.
+  Extractive summaries keep sentences in article order, joined with `"\n"`.
+- **ROUGE:** `rouge-score`, rouge1 / rouge2 / rougeLsum F1 x 100, stemming on. Summaries and
+  references are sentence-split the same way (`nltk.sent_tokenize`, joined with `"\n"`).
+- **Seed:** 42.
+
+## How to run
+
+### Abstractive (LED)
+
+```bash
+# Measure GPU memory and speed
+python src/abstractive/check_gpu.py
+
+# Quick pipeline test, then the real training run (5,000 articles, 2,048 input tokens)
+python src/abstractive/train_led.py --train_size 200 --eval_steps 5 --output_dir checkpoints/led-test
+python src/abstractive/train_led.py                       # add --resume after an interruption
+
+# Decoding sweep on 100 validation articles
+python src/abstractive/generate.py --model_dir checkpoints/led-2048-5000/final \
+    --split validation --n 100 --num_beams 4 --length_penalty 2.0 --score \
+    --out outputs/sweep/val_b4_lp2.jsonl
+
+# Final test outputs
+python src/abstractive/generate.py --model_dir checkpoints/led-2048-5000/final \
+    --split test --num_beams 4 --length_penalty 2.0 --out outputs/led.jsonl
+```
+
+### Extractive (SciBERT + BiLSTM)
+
+_Commands added by Person 1._
+
+### Evaluation (all systems)
+
+```bash
+python src/metrics.py --systems lead_k tfidf oracle bilstm led       # -> results/metrics.csv
+python src/factuality.py --systems lead_k tfidf oracle bilstm led    # -> results/summac.csv
+
+python src/annotation.py make --systems led bilstm --n 20            # -> annotation/
+python src/annotation.py score
+```
+
+## Status
+
+- [ ] Shared test IDs (`data/test_ids.json`)
+- [ ] Baselines: Lead-k, TF-IDF, oracle
+- [ ] `metrics.py`
+- [ ] Extractive: embeddings, oracle labels, BiLSTM
+- [ ] Abstractive: LED training, decoding sweep, test outputs
+- [ ] Factual consistency (SummaC-ZS)
+- [ ] Manual annotation (40 items, 2 annotators)
+- [ ] Results table, charts, slides
+
+## References
+
+- Cohan et al. (2018). A Discourse-Aware Attention Model for Abstractive Summarization of Long Documents. NAACL-HLT.
+- Nallapati, Zhai & Zhou (2017). SummaRuNNer. AAAI.
+- Beltagy, Peters & Cohan (2020). Longformer: The Long-Document Transformer.
+- Beltagy, Lo & Cohan (2019). SciBERT. EMNLP.
+- See, Liu & Manning (2017). Get To The Point: Summarization with Pointer-Generator Networks. ACL.
+- Laban et al. (2022). SummaC: Re-Visiting NLI-based Models for Inconsistency Detection in Summarization. TACL.
+- Zhang et al. (2020). BERTScore: Evaluating Text Generation with BERT. ICLR.
