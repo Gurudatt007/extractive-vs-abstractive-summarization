@@ -1,0 +1,200 @@
+{"id": 4, "summac": 0.934644341468811, "min_sentence": 0.8964135646820068, "flagged": false, "sentence_scores": [0.9729, 0.8964]}
+{"id": 17, "summac": 0.5651664137840271, "min_sentence": -0.03877679258584976, "flagged": true, "sentence_scores": [0.9848, 0.9823, -0.0388, 0.9403, 0.2158, 0.3066]}
+{"id": 26, "summac": 0.6663880944252014, "min_sentence": 0.20652425289154053, "flagged": false, "sentence_scores": [0.5332, 0.709, 0.2065, 0.6135, 0.9073, 0.8071, 0.979, 0.8168, 0.425]}
+{"id": 53, "summac": 0.6351150870323181, "min_sentence": 0.194305419921875, "flagged": false, "sentence_scores": [0.9881, 0.985, 0.805, 0.1943, 0.3782, 0.4601]}
+{"id": 64, "summac": 0.44340458512306213, "min_sentence": 0.21686173975467682, "flagged": false, "sentence_scores": [0.7787, 0.2169, 0.2416, 0.6603, 0.3196]}
+{"id": 76, "summac": 0.8286715149879456, "min_sentence": 0.5148375630378723, "flagged": false, "sentence_scores": [0.9899, 0.9813, 0.5148]}
+{"id": 79, "summac": 0.7654024958610535, "min_sentence": 0.44459909200668335, "flagged": false, "sentence_scores": [0.8859, 0.9657, 0.4446]}
+{"id": 159, "summac": 0.543856680393219, "min_sentence": 0.44239193201065063, "flagged": false, "sentence_scores": [0.6363, 0.4424, 0.5529]}
+{"id": 204, "summac": 0.7776963114738464, "min_sentence": 0.4238324761390686, "flagged": false, "sentence_scores": [0.9457, 0.9636, 0.4238]}
+{"id": 217, "summac": 0.5312143564224243, "min_sentence": 0.20638802647590637, "flagged": false, "sentence_scores": [0.6744, 0.7213, 0.7901, 0.2064, 0.264]}
+{"id": 244, "summac": 0.569176435470581, "min_sentence": 0.13678285479545593, "flagged": false, "sentence_scores": [0.9612, 0.9912, 0.1368, 0.1875]}
+{"id": 257, "summac": 0.8013554215431213, "min_sentence": 0.5069897770881653, "flagged": false, "sentence_scores": [0.903, 0.9539, 0.507, 0.8644, 0.6001, 0.8773, 0.9613, 0.7439]}
+{"id": 260, "summac": 0.4870235323905945, "min_sentence": 0.02903122454881668, "flagged": false, "sentence_scores": [0.9613, 0.9898, 0.3118, 0.1433, 0.029]}
+{"id": 342, "summac": 0.6008036732673645, "min_sentence": 0.006969675421714783, "flagged": false, "sentence_scores": [0.9898, 0.4738, 0.5236, 0.834, 0.3821, 0.9954, 0.007]}
+{"id": 414, "summac": 0.9256431460380554, "min_sentence": 0.8570553660392761, "flagged": false, "sentence_scores": [0.9796, 0.8571, 0.939, 0.927]}
+{"id": 465, "summac": 0.7202334403991699, "min_sentence": 0.1413348913192749, "flagged": false, "sentence_scores": [0.956, 0.1413, 0.8936, 0.89]}
+{"id": 479, "summac": 0.8821251392364502, "min_sentence": 0.8238062858581543, "flagged": false, "sentence_scores": [0.943, 0.8238, 0.8796]}
+{"id": 480, "summac": 0.806602418422699, "min_sentence": 0.4463614821434021, "flagged": false, "sentence_scores": [0.4464, 0.9123, 0.9617, 0.906]}
+{"id": 542, "summac": 0.5875446200370789, "min_sentence": 0.05848352611064911, "flagged": false, "sentence_scores": [0.9254, 0.9729, 0.0975, 0.9534, 0.1916, 0.9136, 0.0585]}
+{"id": 556, "summac": 0.6259313821792603, "min_sentence": -0.003568693995475769, "flagged": true, "sentence_scores": [0.9765, 0.9048, -0.0036]}
+{"id": 563, "summac": 0.6272909045219421, "min_sentence": 0.1586894690990448, "flagged": false, "sentence_scores": [0.9945, 0.9713, 0.1587, 0.1591, 0.8913, 0.589]}
+{"id": 569, "summac": 0.9844264984130859, "min_sentence": 0.9786659479141235, "flagged": false, "sentence_scores": [0.9902, 0.9787]}
+{"id": 584, "summac": 0.9206627011299133, "min_sentence": 0.8134616613388062, "flagged": false, "sentence_scores": [0.9214, 0.898, 0.9671, 0.9511, 0.8135, 0.9729]}
+{"id": 594, "summac": 0.8472045660018921, "min_sentence": 0.7286743521690369, "flagged": false, "sentence_scores": [0.774, 0.7287, 0.9154, 0.9707]}
+{"id": 617, "summac": 0.557086169719696, "min_sentence": 0.5501651763916016, "flagged": false, "sentence_scores": [0.5502, 0.564]}
+{"id": 645, "summac": 0.903384268283844, "min_sentence": 0.6333508491516113, "flagged": false, "sentence_scores": [0.9499, 0.6334, 0.928, 0.9607, 0.9564, 0.992]}
+{"id": 701, "summac": 0.9869298934936523, "min_sentence": 0.9850375056266785, "flagged": false, "sentence_scores": [0.985, 0.9888]}
+{"id": 712, "summac": 0.8072301149368286, "min_sentence": 0.752901017665863, "flagged": false, "sentence_scores": [0.8616, 0.7529]}
+{"id": 767, "summac": 0.9318418502807617, "min_sentence": 0.8716034889221191, "flagged": false, "sentence_scores": [0.9933, 0.9757, 0.8779, 0.8716, 0.9406]}
+{"id": 792, "summac": 0.5370631217956543, "min_sentence": 0.23414218425750732, "flagged": false, "sentence_scores": [0.3853, 0.7008, 0.8281, 0.2341]}
+{"id": 898, "summac": 0.6526000499725342, "min_sentence": 0.45402827858924866, "flagged": false, "sentence_scores": [0.6514, 0.652, 0.5496, 0.454, 0.9331, 0.6754]}
+{"id": 913, "summac": 0.723849892616272, "min_sentence": 0.5499150156974792, "flagged": false, "sentence_scores": [0.6651, 0.828, 0.5499, 0.8524]}
+{"id": 938, "summac": 0.6732192039489746, "min_sentence": 0.4173584580421448, "flagged": false, "sentence_scores": [0.8433, 0.4174, 0.759]}
+{"id": 945, "summac": 0.5949049592018127, "min_sentence": 0.2976977825164795, "flagged": false, "sentence_scores": [0.8921, 0.2977]}
+{"id": 982, "summac": 0.8445911407470703, "min_sentence": 0.76566481590271, "flagged": false, "sentence_scores": [0.9235, 0.7657]}
+{"id": 991, "summac": 0.9399555325508118, "min_sentence": 0.8988520503044128, "flagged": false, "sentence_scores": [0.9965, 0.8989, 0.9245]}
+{"id": 1030, "summac": 0.937434196472168, "min_sentence": 0.9159760475158691, "flagged": false, "sentence_scores": [0.9589, 0.916]}
+{"id": 1051, "summac": 0.8428874015808105, "min_sentence": 0.5587540864944458, "flagged": false, "sentence_scores": [0.981, 0.9889, 0.5588]}
+{"id": 1072, "summac": 0.9479579925537109, "min_sentence": 0.8989843130111694, "flagged": false, "sentence_scores": [0.899, 0.9794, 0.9265, 0.9706, 0.9643]}
+{"id": 1083, "summac": 0.6516357660293579, "min_sentence": 0.16241975128650665, "flagged": false, "sentence_scores": [0.9885, 0.9452, 0.8751, 0.7575, 0.181, 0.1624]}
+{"id": 1100, "summac": 0.7779935598373413, "min_sentence": 0.22255083918571472, "flagged": false, "sentence_scores": [0.9914, 0.9889, 0.2226, 0.9091]}
+{"id": 1213, "summac": 0.9194456338882446, "min_sentence": 0.8615266680717468, "flagged": false, "sentence_scores": [0.9774, 0.8615]}
+{"id": 1266, "summac": 0.7811968922615051, "min_sentence": 0.6471042633056641, "flagged": false, "sentence_scores": [0.6471, 0.7541, 0.9424]}
+{"id": 1273, "summac": 0.6031873822212219, "min_sentence": 0.10758695751428604, "flagged": false, "sentence_scores": [0.4217, 0.1076, 0.9136, 0.9698]}
+{"id": 1295, "summac": 0.47545456886291504, "min_sentence": -0.09599881619215012, "flagged": true, "sentence_scores": [0.7948, -0.096, 0.7276]}
+{"id": 1310, "summac": 0.6668106913566589, "min_sentence": 0.1317349672317505, "flagged": false, "sentence_scores": [0.9555, 0.893, 0.1317, 0.4924, 0.8614]}
+{"id": 1323, "summac": 0.6391649842262268, "min_sentence": -0.012167524546384811, "flagged": true, "sentence_scores": [0.9797, 0.977, 0.433, 0.9061, 0.2579, -0.0122, 0.9327]}
+{"id": 1348, "summac": 0.7738072276115417, "min_sentence": 0.6118379831314087, "flagged": false, "sentence_scores": [0.8385, 0.8711, 0.6118]}
+{"id": 1352, "summac": 0.8054565787315369, "min_sentence": 0.19135914742946625, "flagged": false, "sentence_scores": [0.8209, 0.9303, 0.8458, 0.1914, 0.9267, 0.9758, 0.9474]}
+{"id": 1362, "summac": 0.3292563557624817, "min_sentence": 0.32289645075798035, "flagged": false, "sentence_scores": [0.3229, 0.3356]}
+{"id": 1401, "summac": 0.9032638072967529, "min_sentence": 0.7242685556411743, "flagged": false, "sentence_scores": [0.9857, 0.9879, 0.9152, 0.7243]}
+{"id": 1558, "summac": 0.8523972034454346, "min_sentence": 0.7143478393554688, "flagged": false, "sentence_scores": [0.9904, 0.7143]}
+{"id": 1575, "summac": 0.5841729640960693, "min_sentence": 0.20123198628425598, "flagged": false, "sentence_scores": [0.9569, 0.2012, 0.4775, 0.7011]}
+{"id": 1647, "summac": 0.5795222520828247, "min_sentence": 0.20606152713298798, "flagged": false, "sentence_scores": [0.9631, 0.5694, 0.2061]}
+{"id": 1728, "summac": 0.8019301295280457, "min_sentence": 0.4230715036392212, "flagged": false, "sentence_scores": [0.9862, 0.976, 0.4231, 0.9261, 0.7768, 0.7401, 0.96, 0.7602, 0.6689]}
+{"id": 1735, "summac": 0.2966282367706299, "min_sentence": -0.5455605387687683, "flagged": true, "sentence_scores": [0.8665, 0.1503, -0.5456, 0.6376, 0.3744]}
+{"id": 1783, "summac": 0.803865373134613, "min_sentence": 0.45163393020629883, "flagged": false, "sentence_scores": [0.9688, 0.9911, 0.4516]}
+{"id": 1796, "summac": 0.927889883518219, "min_sentence": 0.8786795735359192, "flagged": false, "sentence_scores": [0.9476, 0.9574, 0.8787]}
+{"id": 1805, "summac": 0.6560520529747009, "min_sentence": 0.47077882289886475, "flagged": false, "sentence_scores": [0.4708, 0.8965, 0.6009]}
+{"id": 1866, "summac": 0.8100457787513733, "min_sentence": 0.7214980125427246, "flagged": false, "sentence_scores": [0.8986, 0.7215]}
+{"id": 1905, "summac": 0.7778904438018799, "min_sentence": 0.5372873544692993, "flagged": false, "sentence_scores": [0.9192, 0.8905, 0.7646, 0.5373]}
+{"id": 1926, "summac": 0.17167815566062927, "min_sentence": 0.016841556876897812, "flagged": false, "sentence_scores": [0.368, 0.1691, 0.0168, 0.1327]}
+{"id": 1961, "summac": 0.7243274450302124, "min_sentence": 0.0, "flagged": false, "sentence_scores": [0.968, 0.0, 0.9481, 0.9813]}
+{"id": 2020, "summac": 0.8967149257659912, "min_sentence": 0.8730522990226746, "flagged": false, "sentence_scores": [0.9204, 0.8731]}
+{"id": 2030, "summac": 0.9257258176803589, "min_sentence": 0.8049234747886658, "flagged": false, "sentence_scores": [0.9943, 0.9842, 0.9194, 0.8049]}
+{"id": 2136, "summac": 0.8778831362724304, "min_sentence": 0.7609960436820984, "flagged": false, "sentence_scores": [0.9711, 0.9287, 0.8507, 0.761]}
+{"id": 2145, "summac": 0.46316179633140564, "min_sentence": 0.08825503289699554, "flagged": false, "sentence_scores": [0.0883, 0.9169, 0.3843]}
+{"id": 2162, "summac": 0.9204907417297363, "min_sentence": 0.8123563528060913, "flagged": false, "sentence_scores": [0.9791, 0.9355, 0.955, 0.8124]}
+{"id": 2169, "summac": 0.9296979904174805, "min_sentence": 0.8959393501281738, "flagged": false, "sentence_scores": [0.9794, 0.9137, 0.8959]}
+{"id": 2185, "summac": 0.6579034924507141, "min_sentence": 0.5703959465026855, "flagged": false, "sentence_scores": [0.7454, 0.5704]}
+{"id": 2187, "summac": 0.9165982007980347, "min_sentence": 0.8968076705932617, "flagged": false, "sentence_scores": [0.9364, 0.8968]}
+{"id": 2211, "summac": 0.8191035985946655, "min_sentence": 0.6230096817016602, "flagged": false, "sentence_scores": [0.7785, 0.8656, 0.623, 0.9484, 0.88]}
+{"id": 2253, "summac": 0.512790858745575, "min_sentence": 0.31843140721321106, "flagged": false, "sentence_scores": [0.9797, 0.4025, 0.3504, 0.3184]}
+{"id": 2277, "summac": 0.8576750159263611, "min_sentence": 0.715985119342804, "flagged": false, "sentence_scores": [0.8151, 0.716, 0.9548, 0.9448]}
+{"id": 2278, "summac": 0.4010201096534729, "min_sentence": 0.2880305349826813, "flagged": false, "sentence_scores": [0.288, 0.514]}
+{"id": 2281, "summac": 0.7220202088356018, "min_sentence": 0.6436748504638672, "flagged": false, "sentence_scores": [0.6437, 0.8441, 0.6782]}
+{"id": 2336, "summac": 0.9511027336120605, "min_sentence": 0.9198125600814819, "flagged": false, "sentence_scores": [0.9198, 0.9824]}
+{"id": 2401, "summac": 0.6595615148544312, "min_sentence": 0.3531040549278259, "flagged": false, "sentence_scores": [0.966, 0.3531]}
+{"id": 2457, "summac": 0.5805549621582031, "min_sentence": 0.14187325537204742, "flagged": false, "sentence_scores": [0.7738, 0.826, 0.1419]}
+{"id": 2478, "summac": 0.6176983714103699, "min_sentence": 0.009737478569149971, "flagged": false, "sentence_scores": [0.9652, 0.8782, 0.0097]}
+{"id": 2569, "summac": 0.6098611950874329, "min_sentence": -0.043199047446250916, "flagged": true, "sentence_scores": [0.9753, 0.8975, -0.0432]}
+{"id": 2573, "summac": 0.9266717433929443, "min_sentence": 0.897759735584259, "flagged": false, "sentence_scores": [0.8978, 0.9556]}
+{"id": 2577, "summac": 0.714876651763916, "min_sentence": 0.5845915079116821, "flagged": false, "sentence_scores": [0.9301, 0.63, 0.5846]}
+{"id": 2591, "summac": 0.33537766337394714, "min_sentence": -0.019031353294849396, "flagged": true, "sentence_scores": [0.6414, 0.3838, -0.019]}
+{"id": 2656, "summac": 0.7953343391418457, "min_sentence": 0.7311818599700928, "flagged": false, "sentence_scores": [0.8595, 0.7312]}
+{"id": 2757, "summac": 0.5266683101654053, "min_sentence": -0.03311043605208397, "flagged": true, "sentence_scores": [-0.0331, -0.0139, 0.8026, 0.9264, 0.9513]}
+{"id": 2786, "summac": 0.7594451904296875, "min_sentence": 0.11055313050746918, "flagged": false, "sentence_scores": [0.9922, 0.9728, 0.9622, 0.1106]}
+{"id": 2859, "summac": 0.8832465410232544, "min_sentence": 0.6093741655349731, "flagged": false, "sentence_scores": [0.9765, 0.9434, 0.6094, 0.9286, 0.9583]}
+{"id": 2902, "summac": 0.5448455810546875, "min_sentence": 0.17068669199943542, "flagged": false, "sentence_scores": [0.9585, 0.6106, 0.1707, 0.662, 0.3224]}
+{"id": 2910, "summac": 0.780450165271759, "min_sentence": -0.0035300031304359436, "flagged": true, "sentence_scores": [0.9923, -0.0035, 0.9794, 0.9653, 0.9688]}
+{"id": 2962, "summac": 0.825627863407135, "min_sentence": 0.5683413743972778, "flagged": false, "sentence_scores": [0.9728, 0.5683, 0.9357]}
+{"id": 2965, "summac": 0.6958465576171875, "min_sentence": 0.5009260773658752, "flagged": false, "sentence_scores": [0.68, 0.9066, 0.5009]}
+{"id": 3027, "summac": 0.9382838010787964, "min_sentence": 0.8639295101165771, "flagged": false, "sentence_scores": [0.9861, 0.9856, 0.8639, 0.9176]}
+{"id": 3032, "summac": 0.8953853249549866, "min_sentence": 0.45969316363334656, "flagged": false, "sentence_scores": [0.9941, 0.9771, 0.9378, 0.4597, 0.9627, 0.9674, 0.9688]}
+{"id": 3104, "summac": 0.40102165937423706, "min_sentence": 0.0977696105837822, "flagged": false, "sentence_scores": [0.8623, 0.3613, 0.0978, 0.5362, 0.1476]}
+{"id": 3108, "summac": 0.6063261032104492, "min_sentence": 0.004836801439523697, "flagged": false, "sentence_scores": [0.9745, 0.9708, 0.6166, 0.8889, 0.3578, 0.0048, 0.52, 0.2813, 0.8421]}
+{"id": 3113, "summac": 0.9726119637489319, "min_sentence": 0.9556750655174255, "flagged": false, "sentence_scores": [0.9895, 0.9557]}
+{"id": 3126, "summac": 0.6902475953102112, "min_sentence": 0.09497682750225067, "flagged": false, "sentence_scores": [0.9185, 0.809, 0.6597, 0.095, 0.969]}
+{"id": 3152, "summac": 0.9174467325210571, "min_sentence": 0.9042197465896606, "flagged": false, "sentence_scores": [0.9307, 0.9042]}
+{"id": 3242, "summac": 0.9041838645935059, "min_sentence": 0.8437113165855408, "flagged": false, "sentence_scores": [0.9647, 0.8437]}
+{"id": 3271, "summac": 0.8189001083374023, "min_sentence": 0.7405184507369995, "flagged": false, "sentence_scores": [0.9618, 0.7405, 0.7544]}
+{"id": 3285, "summac": 0.8429516553878784, "min_sentence": 0.6681085228919983, "flagged": false, "sentence_scores": [0.9859, 0.9843, 0.7335, 0.6681]}
+{"id": 3286, "summac": 0.9402332901954651, "min_sentence": 0.8472729325294495, "flagged": false, "sentence_scores": [0.965, 0.9867, 0.962, 0.8473]}
+{"id": 3298, "summac": 0.6749043464660645, "min_sentence": 0.08687293529510498, "flagged": false, "sentence_scores": [0.7458, 0.9266, 0.9403, 0.0869]}
+{"id": 3307, "summac": 0.6452047824859619, "min_sentence": 0.3074883818626404, "flagged": false, "sentence_scores": [0.6679, 0.3075, 0.9602]}
+{"id": 3329, "summac": 0.42483091354370117, "min_sentence": 0.06218808889389038, "flagged": false, "sentence_scores": [0.9452, 0.4384, 0.2535, 0.0622]}
+{"id": 3367, "summac": 0.9128294587135315, "min_sentence": 0.8475471138954163, "flagged": false, "sentence_scores": [0.8475, 0.9781]}
+{"id": 3434, "summac": 0.6354489922523499, "min_sentence": 0.20785930752754211, "flagged": false, "sentence_scores": [0.9826, 0.7159, 0.2079]}
+{"id": 3456, "summac": 0.7094343900680542, "min_sentence": 0.25883662700653076, "flagged": false, "sentence_scores": [0.2588, 0.9631, 0.798, 0.9125, 0.6147]}
+{"id": 3458, "summac": 0.5828922986984253, "min_sentence": 0.09887237846851349, "flagged": false, "sentence_scores": [0.9555, 0.0989, 0.9607, 0.558, 0.3414]}
+{"id": 3469, "summac": 0.6549156308174133, "min_sentence": 0.036762259900569916, "flagged": false, "sentence_scores": [0.9803, 0.9477, 0.0368]}
+{"id": 3561, "summac": 0.3461240530014038, "min_sentence": 0.08381038904190063, "flagged": false, "sentence_scores": [0.5802, 0.1629, 0.5575, 0.0838]}
+{"id": 3588, "summac": 0.8333349227905273, "min_sentence": 0.6049197912216187, "flagged": false, "sentence_scores": [0.9919, 0.9665, 0.9633, 0.6049, 0.64]}
+{"id": 3589, "summac": 0.9323261380195618, "min_sentence": 0.8417885303497314, "flagged": false, "sentence_scores": [0.9901, 0.8418, 0.9418, 0.943, 0.9449]}
+{"id": 3675, "summac": 0.7757343053817749, "min_sentence": 0.2588501274585724, "flagged": false, "sentence_scores": [0.9567, 0.9331, 0.2589, 0.9543]}
+{"id": 3679, "summac": 0.8638795018196106, "min_sentence": 0.7769571542739868, "flagged": false, "sentence_scores": [0.777, 0.9875, 0.8271]}
+{"id": 3698, "summac": 0.49961328506469727, "min_sentence": 0.09584640711545944, "flagged": false, "sentence_scores": [0.781, 0.4202, 0.0958, 0.3433, 0.4952, 0.4546, 0.9071]}
+{"id": 3714, "summac": 0.5236652493476868, "min_sentence": 0.05717187747359276, "flagged": false, "sentence_scores": [0.9885, 0.5363, 0.2876, 0.6313, 0.2957, 0.9835, 0.4093, 0.0572]}
+{"id": 3716, "summac": 0.8457460403442383, "min_sentence": 0.7805454730987549, "flagged": false, "sentence_scores": [0.8689, 0.8878, 0.7805]}
+{"id": 3754, "summac": 0.8429242968559265, "min_sentence": 0.6405213475227356, "flagged": false, "sentence_scores": [0.6405, 0.8938, 0.8918, 0.9455]}
+{"id": 3789, "summac": 0.7792181968688965, "min_sentence": 0.625113844871521, "flagged": false, "sentence_scores": [0.7895, 0.6251, 0.923]}
+{"id": 3874, "summac": 0.6146441698074341, "min_sentence": 0.2533159554004669, "flagged": false, "sentence_scores": [0.2533, 0.9971, 0.2707, 0.9375]}
+{"id": 3893, "summac": 0.8892205357551575, "min_sentence": 0.7976571917533875, "flagged": false, "sentence_scores": [0.9519, 0.7977, 0.9181]}
+{"id": 3976, "summac": 0.43079742789268494, "min_sentence": -0.10416124016046524, "flagged": true, "sentence_scores": [0.9658, -0.1042]}
+{"id": 3978, "summac": 0.9371576309204102, "min_sentence": 0.884769856929779, "flagged": false, "sentence_scores": [0.9697, 0.9767, 0.9174, 0.8848]}
+{"id": 3981, "summac": 0.8246637582778931, "min_sentence": 0.27075281739234924, "flagged": false, "sentence_scores": [0.971, 0.9859, 0.9214, 0.2708, 0.9743]}
+{"id": 3986, "summac": 0.5163668394088745, "min_sentence": 0.09683755040168762, "flagged": false, "sentence_scores": [0.9535, 0.9715, 0.2733, 0.2228, 0.0968, 0.5671, 0.9368, 0.1091]}
+{"id": 4002, "summac": 0.7317231893539429, "min_sentence": 0.5354984998703003, "flagged": false, "sentence_scores": [0.9279, 0.5355]}
+{"id": 4119, "summac": 0.8036590814590454, "min_sentence": 0.7929590344429016, "flagged": false, "sentence_scores": [0.8144, 0.793]}
+{"id": 4158, "summac": 0.94120192527771, "min_sentence": 0.8953839540481567, "flagged": false, "sentence_scores": [0.8954, 0.987]}
+{"id": 4174, "summac": 0.9541179537773132, "min_sentence": 0.9349222183227539, "flagged": false, "sentence_scores": [0.9349, 0.9396, 0.9537, 0.9512, 0.9911]}
+{"id": 4211, "summac": 0.4043969511985779, "min_sentence": 0.020758002996444702, "flagged": false, "sentence_scores": [0.788, 0.0208]}
+{"id": 4322, "summac": 0.7550000548362732, "min_sentence": 0.5375446677207947, "flagged": false, "sentence_scores": [0.8699, 0.5375, 0.7937, 0.8189]}
+{"id": 4334, "summac": 0.8456392288208008, "min_sentence": 0.5871526598930359, "flagged": false, "sentence_scores": [0.9877, 0.5872, 0.962]}
+{"id": 4363, "summac": 0.9321578145027161, "min_sentence": 0.8602290153503418, "flagged": false, "sentence_scores": [0.9762, 0.9601, 0.8602]}
+{"id": 4415, "summac": 0.7468059659004211, "min_sentence": 0.33175575733184814, "flagged": false, "sentence_scores": [0.7508, 0.8735, 0.6871, 0.9514, 0.8863, 0.3318]}
+{"id": 4428, "summac": 0.9822048544883728, "min_sentence": 0.9780791997909546, "flagged": false, "sentence_scores": [0.9781, 0.9863]}
+{"id": 4441, "summac": 0.5873965620994568, "min_sentence": 0.12020856887102127, "flagged": false, "sentence_scores": [0.7138, 0.1202, 0.9281]}
+{"id": 4450, "summac": 0.28537294268608093, "min_sentence": 0.15063387155532837, "flagged": false, "sentence_scores": [0.4201, 0.1506]}
+{"id": 4503, "summac": 0.7646658420562744, "min_sentence": 0.6126396656036377, "flagged": false, "sentence_scores": [0.6126, 0.9167]}
+{"id": 4519, "summac": 0.9236103892326355, "min_sentence": 0.8402431011199951, "flagged": false, "sentence_scores": [0.9701, 0.9605, 0.8402]}
+{"id": 4522, "summac": 0.9651373624801636, "min_sentence": 0.9491657614707947, "flagged": false, "sentence_scores": [0.9811, 0.9492]}
+{"id": 4537, "summac": 0.374347448348999, "min_sentence": 0.0951605960726738, "flagged": false, "sentence_scores": [0.8902, 0.0952, 0.3833, 0.3707, 0.1323]}
+{"id": 4552, "summac": 0.8577271699905396, "min_sentence": 0.7663822770118713, "flagged": false, "sentence_scores": [0.9491, 0.7664]}
+{"id": 4562, "summac": 0.9477960467338562, "min_sentence": 0.9107072949409485, "flagged": false, "sentence_scores": [0.9849, 0.9107]}
+{"id": 4612, "summac": 0.6057624816894531, "min_sentence": 0.16885250806808472, "flagged": false, "sentence_scores": [0.9628, 0.9918, 0.1689, 0.2996]}
+{"id": 4677, "summac": 0.5980935096740723, "min_sentence": 0.48953574895858765, "flagged": false, "sentence_scores": [0.7067, 0.4895]}
+{"id": 4720, "summac": 0.9327588677406311, "min_sentence": 0.8613314032554626, "flagged": false, "sentence_scores": [0.9543, 0.9826, 0.8613]}
+{"id": 4742, "summac": 0.568565309047699, "min_sentence": 0.102447509765625, "flagged": false, "sentence_scores": [0.9809, 0.8374, 0.1024, 0.3535]}
+{"id": 4744, "summac": 0.7411333918571472, "min_sentence": -0.26145225763320923, "flagged": true, "sentence_scores": [0.9835, 0.9471, 0.8942, 0.9306, -0.2615, 0.9529]}
+{"id": 4771, "summac": 0.2977708876132965, "min_sentence": -0.22554169595241547, "flagged": true, "sentence_scores": [0.8211, -0.2255]}
+{"id": 4785, "summac": 0.842111349105835, "min_sentence": 0.8393447399139404, "flagged": false, "sentence_scores": [0.8449, 0.8393]}
+{"id": 4788, "summac": 0.7224078178405762, "min_sentence": 0.38586193323135376, "flagged": false, "sentence_scores": [0.9817, 0.7997, 0.3859]}
+{"id": 4819, "summac": 0.4277093708515167, "min_sentence": 0.302653431892395, "flagged": false, "sentence_scores": [0.3907, 0.3029, 0.3027, 0.7145]}
+{"id": 4820, "summac": 0.7157676815986633, "min_sentence": 0.31122907996177673, "flagged": false, "sentence_scores": [0.9212, 0.3112, 0.9149]}
+{"id": 4837, "summac": 0.9416983723640442, "min_sentence": 0.8363770246505737, "flagged": false, "sentence_scores": [0.9876, 0.8364, 0.9699, 0.9729]}
+{"id": 4870, "summac": 0.4884510934352875, "min_sentence": 0.2821086347103119, "flagged": false, "sentence_scores": [0.7092, 0.2821, 0.474]}
+{"id": 4874, "summac": 0.9031662344932556, "min_sentence": 0.5900918245315552, "flagged": false, "sentence_scores": [0.9845, 0.9872, 0.5901, 0.9581, 0.9757, 0.8735, 0.9531]}
+{"id": 4931, "summac": 0.9095232486724854, "min_sentence": 0.7838382124900818, "flagged": false, "sentence_scores": [0.9432, 0.946, 0.7838, 0.9651]}
+{"id": 4954, "summac": 0.5814515948295593, "min_sentence": 0.2792590856552124, "flagged": false, "sentence_scores": [0.6462, 0.7018, 0.2793, 0.6985]}
+{"id": 4990, "summac": 0.688281238079071, "min_sentence": 0.12555794417858124, "flagged": false, "sentence_scores": [0.9745, 0.1256, 0.4683, 0.6527, 0.9162, 0.9924]}
+{"id": 5122, "summac": 0.16838975250720978, "min_sentence": 0.021888524293899536, "flagged": false, "sentence_scores": [0.3523, 0.131, 0.0219]}
+{"id": 5169, "summac": 0.970858633518219, "min_sentence": 0.9282183647155762, "flagged": false, "sentence_scores": [0.9806, 0.9876, 0.9871, 0.9282]}
+{"id": 5195, "summac": 0.8871133923530579, "min_sentence": 0.7612261772155762, "flagged": false, "sentence_scores": [0.9943, 0.8719, 0.9467, 0.7612, 0.8614]}
+{"id": 5196, "summac": 0.9122201800346375, "min_sentence": 0.8709874153137207, "flagged": false, "sentence_scores": [0.9535, 0.871]}
+{"id": 5201, "summac": 0.8163583278656006, "min_sentence": 0.6470441818237305, "flagged": false, "sentence_scores": [0.647, 0.9857]}
+{"id": 5242, "summac": 0.6569350361824036, "min_sentence": 0.5322574973106384, "flagged": false, "sentence_scores": [0.5877, 0.5323, 0.8509]}
+{"id": 5266, "summac": 0.7393444180488586, "min_sentence": 0.5261768698692322, "flagged": false, "sentence_scores": [0.9638, 0.5262, 0.728]}
+{"id": 5323, "summac": 0.5450436472892761, "min_sentence": 0.005582556128501892, "flagged": false, "sentence_scores": [0.9677, 0.723, 0.4839, 0.0056]}
+{"id": 5404, "summac": 0.5125495195388794, "min_sentence": 0.004476003348827362, "flagged": false, "sentence_scores": [0.6807, 0.3962, 0.0045, 0.9688]}
+{"id": 5417, "summac": 0.5707160234451294, "min_sentence": 0.16592204570770264, "flagged": false, "sentence_scores": [0.9844, 0.7732, 0.3977, 0.5323, 0.1659]}
+{"id": 5574, "summac": 0.5783303380012512, "min_sentence": 0.28418946266174316, "flagged": false, "sentence_scores": [0.8523, 0.5985, 0.2842]}
+{"id": 5599, "summac": 0.5932524800300598, "min_sentence": -0.019596364349126816, "flagged": true, "sentence_scores": [-0.0196, 0.9665, 0.9683, 0.4871, 0.9515, 0.2057]}
+{"id": 5608, "summac": 0.7109617590904236, "min_sentence": 0.685411274433136, "flagged": false, "sentence_scores": [0.6854, 0.762, 0.6855]}
+{"id": 5706, "summac": 0.7782968878746033, "min_sentence": 0.050294697284698486, "flagged": false, "sentence_scores": [0.9569, 0.8314, 0.0503, 0.9402, 0.9578, 0.9332]}
+{"id": 5749, "summac": 0.6884298324584961, "min_sentence": 0.03697019815444946, "flagged": false, "sentence_scores": [0.9347, 0.9751, 0.037, 0.8178, 0.3827, 0.9832]}
+{"id": 5763, "summac": 0.5467289686203003, "min_sentence": -0.0886254534125328, "flagged": true, "sentence_scores": [0.9794, 0.5891, 0.705, 0.5488, -0.0886]}
+{"id": 5840, "summac": 0.7777774333953857, "min_sentence": 0.4086318612098694, "flagged": false, "sentence_scores": [0.4086, 0.9577, 0.967]}
+{"id": 5865, "summac": 0.6562186479568481, "min_sentence": 0.058445293456315994, "flagged": false, "sentence_scores": [0.9717, 0.606, 0.0584, 0.9887]}
+{"id": 5878, "summac": 0.6541921496391296, "min_sentence": 0.0024850331246852875, "flagged": false, "sentence_scores": [0.959, 0.9508, 0.7134, 0.0025, 0.0873, 0.8822, 0.9841]}
+{"id": 5885, "summac": 0.4203982949256897, "min_sentence": 0.013714760541915894, "flagged": false, "sentence_scores": [0.4198, 0.9727, 0.2754, 0.0137]}
+{"id": 5925, "summac": 0.5856954455375671, "min_sentence": 0.3443978428840637, "flagged": false, "sentence_scores": [0.373, 0.9486, 0.3658, 0.3444, 0.8967]}
+{"id": 5965, "summac": 0.8865357041358948, "min_sentence": 0.8218637108802795, "flagged": false, "sentence_scores": [0.9875, 0.8502, 0.8219]}
+{"id": 5972, "summac": 0.724798321723938, "min_sentence": 0.27877670526504517, "flagged": false, "sentence_scores": [0.9101, 0.978, 0.9213, 0.9794, 0.2788, 0.6608, 0.3453]}
+{"id": 5995, "summac": 0.6074603199958801, "min_sentence": 0.30242472887039185, "flagged": false, "sentence_scores": [0.7362, 0.9155, 0.9187, 0.3024, 0.394, 0.3781]}
+{"id": 6072, "summac": 0.633145809173584, "min_sentence": 0.5422366261482239, "flagged": false, "sentence_scores": [0.6743, 0.6829, 0.5422]}
+{"id": 6074, "summac": 0.7016366124153137, "min_sentence": 0.5670338869094849, "flagged": false, "sentence_scores": [0.8177, 0.7201, 0.567]}
+{"id": 6102, "summac": 0.8509863018989563, "min_sentence": 0.5562776923179626, "flagged": false, "sentence_scores": [0.9928, 0.9768, 0.878, 0.5563]}
+{"id": 6139, "summac": 0.7003703117370605, "min_sentence": 0.16756096482276917, "flagged": false, "sentence_scores": [0.9911, 0.9425, 0.1676]}
+{"id": 6151, "summac": 0.8710600733757019, "min_sentence": 0.7232650518417358, "flagged": false, "sentence_scores": [0.9931, 0.9913, 0.7233, 0.7766]}
+{"id": 6159, "summac": 0.6260126829147339, "min_sentence": 0.4694479703903198, "flagged": false, "sentence_scores": [0.9904, 0.4694, 0.5417, 0.5025]}
+{"id": 6246, "summac": 0.897559404373169, "min_sentence": 0.8444045782089233, "flagged": false, "sentence_scores": [0.9623, 0.8475, 0.8444, 0.9361]}
+{"id": 6317, "summac": 0.524352490901947, "min_sentence": 0.14730991423130035, "flagged": false, "sentence_scores": [0.1473, 0.9555, 0.4702]}
+{"id": 6390, "summac": 0.4385014474391937, "min_sentence": -0.02120973728597164, "flagged": true, "sentence_scores": [0.9534, 0.0662, 0.3578, 0.8363, -0.0212]}
+{"id": 6488, "summac": 0.5163000822067261, "min_sentence": 0.2173149138689041, "flagged": false, "sentence_scores": [0.8732, 0.365, 0.2173, 0.6097]}
+{"id": 6521, "summac": 0.8408052921295166, "min_sentence": 0.5938576459884644, "flagged": false, "sentence_scores": [0.9783, 0.5939, 0.9502]}
+{"id": 6594, "summac": 0.5754050016403198, "min_sentence": 0.16299790143966675, "flagged": false, "sentence_scores": [0.9878, 0.163]}
+{"id": 6609, "summac": 0.9461920261383057, "min_sentence": 0.930024266242981, "flagged": false, "sentence_scores": [0.9624, 0.93]}
+{"id": 6611, "summac": 0.8435713648796082, "min_sentence": 0.6821592450141907, "flagged": false, "sentence_scores": [0.9847, 0.9406, 0.8571, 0.8697, 0.6822, 0.8736, 0.6971]}
+{"id": 6619, "summac": 0.7481895089149475, "min_sentence": 0.08900780975818634, "flagged": false, "sentence_scores": [0.8929, 0.9761, 0.8036, 0.9682, 0.089, 0.7593]}

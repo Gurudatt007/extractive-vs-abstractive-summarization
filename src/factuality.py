@@ -11,6 +11,8 @@ older library versions that clash with the transformers version used for LED.
 
 Usage (run from the project root, after all systems have written outputs/*.jsonl):
     python src/factuality.py --systems led bilstm lead_k tfidf oracle --n 200
+
+Systems can be scored in separate runs; results/summac.csv keeps one row per system.
 """
 import argparse
 import csv
@@ -126,11 +128,18 @@ def main():
         })
         print(rows[-1])
 
-    with open("results/summac.csv", "w", newline="") as f:
+    # Update rows for the systems scored in this run; keep rows for other systems.
+    csv_path = "results/summac.csv"
+    scored = {r["system"] for r in rows}
+    kept = []
+    if os.path.exists(csv_path):
+        with open(csv_path, newline="") as f:
+            kept = [r for r in csv.DictReader(f) if r["system"] not in scored]
+    with open(csv_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["system", "n", "summac_mean", "pct_flagged"])
         writer.writeheader()
-        writer.writerows(rows)
-    print("Wrote results/summac.csv")
+        writer.writerows(kept + rows)
+    print(f"Updated {csv_path}")
 
 
 if __name__ == "__main__":
