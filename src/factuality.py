@@ -59,7 +59,7 @@ class SummaCZS:
         out = []
         for i in range(0, len(premises), self.batch_size):
             enc = self.tok(premises[i:i + self.batch_size], hypotheses[i:i + self.batch_size],
-                           truncation="only_first", max_length=512, padding=True,
+                           truncation="longest_first", max_length=512, padding=True,
                            return_tensors="pt").to("cuda")
             with torch.autocast("cuda", dtype=self.dtype):
                 logits = self.model(**enc).logits
@@ -91,6 +91,7 @@ def main():
     p.add_argument("--n", type=int, default=200, help="articles scored per system")
     p.add_argument("--block_size", type=int, default=3, help="source sentences per chunk")
     p.add_argument("--batch_size", type=int, default=32)
+    p.add_argument("--force", action="store_true", help="recompute even if per-article scores exist")
     args = p.parse_args()
 
     nltk.download("punkt", quiet=True)
@@ -102,7 +103,6 @@ def main():
     scorer = SummaCZS(block_size=args.block_size, batch_size=args.batch_size)
     os.makedirs("results", exist_ok=True)
 
-    rows = []
     for system in args.systems:
         with open(f"outputs/{system}.jsonl") as f:
             preds = {r["id"]: r["summary"] for r in map(json.loads, f) if r}
@@ -111,35 +111,49 @@ def main():
             print(f"[skip] {system}: {len(missing)} subset articles missing from outputs/{system}.jsonl")
             continue
 
-        per_article = []
-        for i in tqdm(subset, desc=f"SummaC {system}"):
-            r = scorer.score(ds[i]["article"], preds[i])
-            per_article.append({"id": i, **r})
-        with open(f"results/summac_{system}.jsonl", "w") as f:
-            for r in per_article:
-                f.write(json.dumps(r) + "\n")
+        cache = f"results/summac_{system}.jsonl"
+        per_article = load_cache(cache, subset) if not args.force else None
+        if per_article is not None:
+            print(f"[reuse] {system}: per-article scores already in {cache} (use --force to recompute)")
+        else:
+            per_article = []
+            for i in tqdm(subset, desc=f"SummaC {system}"):
+                r = scorer.score(ds[i]["article"], preds[i])
+                per_article.append({"id": i, **r})
+            with open(cache, "w") as f:
+                for r in per_article:
+                    f.write(json.dumps(r) + "\n")
 
         n = len(per_article)
-        rows.append({
+        row = {
             "system": system,
             "n": n,
             "summac_mean": round(sum(r["summac"] for r in per_article) / n, 4),
             "pct_flagged": round(100 * sum(r["flagged"] for r in per_article) / n, 1),
-        })
-        print(rows[-1])
+        }
+        update_csv(row)  # after every system, so a crash never loses finished results
+        print(row)
 
-    # Update rows for the systems scored in this run; keep rows for other systems.
-    csv_path = "results/summac.csv"
-    scored = {r["system"] for r in rows}
+
+def load_cache(path, subset):
+    """Per-article scores from an earlier run, if they cover exactly this subset."""
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        rows = [json.loads(line) for line in f if line.strip()]
+    return rows if sorted(r["id"] for r in rows) == subset else None
+
+
+def update_csv(row, csv_path="results/summac.csv"):
+    """Replace this system's row in summac.csv, keeping rows for other systems."""
     kept = []
     if os.path.exists(csv_path):
         with open(csv_path, newline="") as f:
-            kept = [r for r in csv.DictReader(f) if r["system"] not in scored]
+            kept = [r for r in csv.DictReader(f) if r["system"] != row["system"]]
     with open(csv_path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["system", "n", "summac_mean", "pct_flagged"])
         writer.writeheader()
-        writer.writerows(kept + rows)
-    print(f"Updated {csv_path}")
+        writer.writerows(kept + [row])
 
 
 if __name__ == "__main__":

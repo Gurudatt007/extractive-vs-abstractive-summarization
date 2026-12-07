@@ -1,3 +1,6 @@
 system,n,summac_mean,pct_flagged
 led,200,0.7174,7.5
 oracle,200,0.9106,0.5
+bilstm,200,0.9086,0.0
+lead_k,200,0.9421,0.5
+tfidf,200,0.9076,1.0

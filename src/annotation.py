@@ -3,11 +3,13 @@
 Step 1, create the blinded items:
     python src/annotation.py make --systems led bilstm --n 20
   -> annotation/items/item_01.md ... (summary, reference abstract, full article)
-  -> annotation/labels.csv          (both annotators fill this in)
+  -> annotation/labels_A.csv        (annotator A fills this in)
+  -> annotation/labels_B.csv        (annotator B fills this in)
   -> annotation/key.json            (which system wrote which item; don't open until done)
 
-Step 2, each annotator fills their own column in labels.csv with one of:
+Step 2, each annotator fills the "label" column of their own file with one of:
     faithful | minor | major
+  (separate files, so two people pushing labels never causes a git conflict)
 
 Step 3, score:
     python src/annotation.py score
@@ -73,46 +75,58 @@ def make(args):
     for k, (system, i) in enumerate(items, 1):
         item = f"item_{k:02d}"
         key[item] = {"system": system, "id": i}
+        # Same layout for every system, so the line breaks don't reveal the system.
+        summary = " ".join(preds[system][i].split())
         with open(f"annotation/items/{item}.md", "w", encoding="utf-8") as f:
-            f.write(f"# {item}\n\n## Summary to judge\n\n{preds[system][i]}\n\n"
+            f.write(f"# {item}\n\n## Summary to judge\n\n{summary}\n\n"
                     f"## Reference abstract\n\n{ds[i]['abstract']}\n\n"
                     f"## Article\n\n{ds[i]['article']}\n")
     with open("annotation/key.json", "w") as f:
         json.dump(key, f, indent=2)
-    with open("annotation/labels.csv", "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["item", "label_A", "notes_A", "label_B", "notes_B"])
-        for item in key:
-            w.writerow([item, "", "", "", ""])
+    for annotator in ["A", "B"]:
+        with open(f"annotation/labels_{annotator}.csv", "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["item", "label", "notes"])
+            for item in sorted(key):
+                w.writerow([item, "", ""])
     with open("annotation/GUIDELINES.md", "w") as f:
         f.write(GUIDELINES)
     print(f"Created {len(items)} items ({args.n} articles x {len(args.systems)} systems) in annotation/")
 
 
+def read_labels(annotator):
+    path = f"annotation/labels_{annotator}.csv"
+    if not os.path.exists(path):
+        return {}
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return {r["item"]: r["label"].strip().lower() for r in csv.DictReader(f)
+                if r["label"].strip().lower() in LABELS}
+
+
 def score(_args):
     with open("annotation/key.json") as f:
         key = json.load(f)
-    with open("annotation/labels.csv", newline="") as f:
-        rows = list(csv.DictReader(f))
+    labels = {a: read_labels(a) for a in ["A", "B"]}
 
-    for col in ["label_A", "label_B"]:
+    for annotator, lab in labels.items():
         counts = {}
-        for r in rows:
-            label = r[col].strip().lower()
-            if label in LABELS:
-                counts.setdefault(key[r["item"]]["system"], Counter())[label] += 1
-        print(f"\n{col}:")
+        for item, label in lab.items():
+            counts.setdefault(key[item]["system"], Counter())[label] += 1
+        print(f"\nAnnotator {annotator} ({len(lab)} items labeled):")
         for system, c in sorted(counts.items()):
             total = sum(c.values())
-            parts = ", ".join(f"{lab} {c[lab]} ({100 * c[lab] / total:.0f}%)" for lab in LABELS)
+            parts = ", ".join(f"{x} {c[x]} ({100 * c[x] / total:.0f}%)" for x in LABELS)
             print(f"  {system:<10} n={total:<3} {parts}")
 
-    both = [(r["label_A"].strip().lower(), r["label_B"].strip().lower()) for r in rows]
-    both = [(a, b) for a, b in both if a in LABELS and b in LABELS]
-    if both:
-        a, b = zip(*both)
-        agree = 100 * sum(x == y for x, y in both) / len(both)
-        print(f"\nAgreement on {len(both)} items: {agree:.0f}% | Cohen's kappa = {cohen_kappa(a, b):.2f}")
+    shared = sorted(set(labels["A"]) & set(labels["B"]))
+    if shared:
+        a = [labels["A"][i] for i in shared]
+        b = [labels["B"][i] for i in shared]
+        agree = 100 * sum(x == y for x, y in zip(a, b)) / len(shared)
+        print(f"\nAgreement on {len(shared)} items: {agree:.0f}% | Cohen's kappa = {cohen_kappa(a, b):.2f}")
+        disagreements = [i for i, x, y in zip(shared, a, b) if x != y]
+        if disagreements:
+            print("Disagreements (discuss these together):", ", ".join(disagreements))
 
 
 def main():
