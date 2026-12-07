@@ -130,9 +130,9 @@ python src/annotation.py score
 ## Status
 
 - [x] Shared test IDs (`data/test_ids.json`)
-- [x] Baselines: Lead-k, TF-IDF, oracle (k=7; re-run Lead-k/TF-IDF with the final k)
-- [x] `metrics.py`
-- [ ] Extractive: oracle labels ✓, embeddings, BiLSTM
+- [x] Baselines: Lead-k, TF-IDF, oracle (k=7, same as the tuned BiLSTM k)
+- [x] `metrics.py` (all 5 systems in `results/metrics.csv`)
+- [x] Extractive: oracle labels, embeddings, BiLSTM (best epoch 4, k=7 tuned on validation)
 - [x] Abstractive: LED training, decoding sweep, test outputs
 - [ ] Factual consistency (SummaC-ZS)
 - [ ] Manual annotation (40 items, 2 annotators)
