@@ -125,6 +125,8 @@ python src/factuality.py --systems lead_k tfidf oracle bilstm led    # -> result
 
 python src/annotation.py make --systems led bilstm --n 20            # -> annotation/
 python src/annotation.py score
+
+python src/plots.py                                                   # -> results/figures/*.png
 ```
 
 ## Status

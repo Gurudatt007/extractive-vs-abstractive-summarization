@@ -8,5 +8,6 @@ bert-score
 sentencepiece
 scikit-learn
 tqdm
+matplotlib
 # optional, enables --optim adamw_bnb_8bit to save GPU memory
 # bitsandbytes
