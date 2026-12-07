@@ -97,7 +97,25 @@ python src/abstractive/generate.py --model_dir checkpoints/led-4096-8000/final \
 
 ### Extractive (SciBERT + BiLSTM)
 
-_Commands added by Santosh._
+Train/validation subsets are the first 10,000 / 500 rows of `split.shuffle(seed=42)`;
+IDs are the original row indices. Every step uses `data.split_sentences`
+(newlines → spaces, `nltk.sent_tokenize`, drop sentences under 4 words, keep the first 150).
+
+```bash
+# Baselines (k=7 first; re-run with the k chosen by predict.py)
+python src/baselines.py --k 7                     # -> outputs/lead_k.jsonl, outputs/tfidf.jsonl
+
+# Greedy ROUGE oracle labels (CPU, ~1 min)       # -> data/oracle/{split}.json, outputs/oracle.jsonl
+python src/extractive/oracle.py
+
+# Frozen SciBERT sentence embeddings (CUDA/MPS; ~80 min for train on an M4, resumable)
+python src/extractive/embed.py                    # -> data/emb/{split}_{shard}.pt
+
+# BiLSTM ranker, then tune k on validation and write test outputs
+python src/extractive/train.py                    # -> checkpoints/bilstm/best.pt
+python src/extractive/predict.py                  # -> results/bilstm_k_sweep.csv, outputs/bilstm.jsonl
+python src/baselines.py --k <chosen k>
+```
 
 ### Evaluation (all systems)
 
@@ -111,11 +129,11 @@ python src/annotation.py score
 
 ## Status
 
-- [ ] Shared test IDs (`data/test_ids.json`)
-- [ ] Baselines: Lead-k, TF-IDF, oracle
-- [ ] `metrics.py`
-- [ ] Extractive: embeddings, oracle labels, BiLSTM
-- [ ] Abstractive: LED training, decoding sweep, test outputs
+- [x] Shared test IDs (`data/test_ids.json`)
+- [x] Baselines: Lead-k, TF-IDF, oracle (k=7; re-run Lead-k/TF-IDF with the final k)
+- [x] `metrics.py`
+- [ ] Extractive: oracle labels ✓, embeddings, BiLSTM
+- [x] Abstractive: LED training, decoding sweep, test outputs
 - [ ] Factual consistency (SummaC-ZS)
 - [ ] Manual annotation (40 items, 2 annotators)
 - [ ] Results table, charts, slides
