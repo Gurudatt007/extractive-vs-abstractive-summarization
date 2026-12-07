@@ -7,26 +7,26 @@ Both are evaluated on the same test set for summary quality (ROUGE, BERTScore),
 conciseness (length, compression, repetition) and factual consistency (SummaC-style
 NLI scoring + manual annotation).
 
-| | Owner | Scope |
+| Owner | Approach | Scope |
 |---|---|---|
-| Person 1 | Extractive | SciBERT + BiLSTM, baselines (Lead-k, TF-IDF, oracle), `metrics.py` |
-| Person 2 | Abstractive | LED fine-tuning + decoding, `factuality.py`, `annotation.py` |
+| Santosh | Extractive | SciBERT + BiLSTM, baselines (Lead-k, TF-IDF, oracle), `metrics.py` |
+| Gurudatt | Abstractive | LED fine-tuning + decoding, `factuality.py`, `annotation.py` |
 
 ## Project structure
 
 ```
 ├── data/
 │   ├── test_ids.json          # SHARED: indices of the 500 test articles
-│   ├── emb/                   # P1: cached SciBERT embeddings (git-ignored)
-│   └── oracle/                # P1: oracle labels (git-ignored)
+│   ├── emb/                   # Santosh: cached SciBERT embeddings (git-ignored)
+│   └── oracle/                # Santosh: oracle labels (git-ignored)
 ├── src/
-│   ├── data.py                # P1: loading + sentence splitting
-│   ├── baselines.py           # P1: lead_k, tfidf, oracle
-│   ├── extractive/            # P1: embed.py, oracle.py, model.py, train.py, predict.py
-│   ├── abstractive/           # P2: common.py, check_gpu.py, train_led.py, generate.py
-│   ├── metrics.py             # P1: ROUGE, BERTScore, length stats for all systems
-│   ├── factuality.py          # P2: SummaC-ZS for all systems
-│   └── annotation.py          # P2: blinded manual annotation
+│   ├── data.py                # Santosh: loading + sentence splitting
+│   ├── baselines.py           # Santosh: lead_k, tfidf, oracle
+│   ├── extractive/            # Santosh: embed.py, oracle.py, model.py, train.py, predict.py
+│   ├── abstractive/           # Gurudatt: common.py, check_gpu.py, train_led.py, generate.py
+│   ├── metrics.py             # Santosh: ROUGE, BERTScore, length stats for all systems
+│   ├── factuality.py          # Gurudatt: SummaC-ZS for all systems
+│   └── annotation.py          # Gurudatt: blinded manual annotation
 ├── checkpoints/               # model weights (git-ignored)
 ├── outputs/                   # <system>.jsonl, one per system
 │   └── sweep/                 # LED decoding experiments
@@ -97,7 +97,7 @@ python src/abstractive/generate.py --model_dir checkpoints/led-4096-8000/final \
 
 ### Extractive (SciBERT + BiLSTM)
 
-_Commands added by Person 1._
+_Commands added by Santosh._
 
 ### Evaluation (all systems)
 

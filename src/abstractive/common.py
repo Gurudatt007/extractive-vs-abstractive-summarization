@@ -1,6 +1,6 @@
 """Shared helpers for the abstractive (LED) pipeline.
 
-Once Person 1's shared src/data.py exists, load_pubmed and get_test_ids can be
+Once Santosh's shared src/data.py exists, load_pubmed and get_test_ids can be
 swapped for theirs; just make sure both of you use the same test_ids.json.
 """
 import json
