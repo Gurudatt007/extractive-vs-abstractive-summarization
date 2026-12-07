@@ -1,7 +1,7 @@
 """Fine-tune LED-base on a PubMed subset.
 
 Usage:
-    python src/abstractive/train_led.py --train_size 5000 --max_input_len 2048
+    python src/abstractive/train_led.py --train_size 8000 --max_input_len 4096
     python src/abstractive/train_led.py ... --resume      # continue after an interruption
 """
 import argparse
@@ -20,9 +20,9 @@ from common import MODEL_NAME, LEDCollator, load_pubmed, make_preprocess_fn, mix
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--train_size", type=int, default=5000)
+    p.add_argument("--train_size", type=int, default=8000)
     p.add_argument("--val_size", type=int, default=300, help="for validation loss during training")
-    p.add_argument("--max_input_len", type=int, default=2048)
+    p.add_argument("--max_input_len", type=int, default=4096)
     p.add_argument("--max_target_len", type=int, default=512)
     p.add_argument("--epochs", type=float, default=1.0)
     p.add_argument("--lr", type=float, default=3e-5)

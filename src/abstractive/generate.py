@@ -1,12 +1,12 @@
 """Generate summaries with a fine-tuned LED model in the shared JSONL format.
 
 Decoding sweep on a small validation sample (fast, scored with quick ROUGE):
-    python src/abstractive/generate.py --model_dir checkpoints/led-2048-5000/final \
+    python src/abstractive/generate.py --model_dir checkpoints/led-4096-8000/final \
         --split validation --n 100 --num_beams 4 --length_penalty 2.0 --score \
         --out outputs/sweep/val_b4_lp2.jsonl
 
 Final run on the shared test subset:
-    python src/abstractive/generate.py --model_dir checkpoints/led-2048-5000/final \
+    python src/abstractive/generate.py --model_dir checkpoints/led-4096-8000/final \
         --split test --num_beams 4 --length_penalty 2.0 --out outputs/led.jsonl
 
 Interrupted runs resume automatically: articles already in --out are skipped.
@@ -28,7 +28,7 @@ def main():
     p.add_argument("--model_dir", required=True)
     p.add_argument("--split", choices=["test", "validation"], default="test")
     p.add_argument("--n", type=int, default=200, help="validation sample size (ignored for test)")
-    p.add_argument("--max_input_len", type=int, default=2048)
+    p.add_argument("--max_input_len", type=int, default=4096)
     p.add_argument("--num_beams", type=int, default=4)
     p.add_argument("--length_penalty", type=float, default=2.0)
     p.add_argument("--max_new_tokens", type=int, default=512)

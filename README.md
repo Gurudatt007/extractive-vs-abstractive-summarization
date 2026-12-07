@@ -65,7 +65,7 @@ Run every command from the repository root.
 - **Test set:** 500 articles, `sorted(random.Random(42).sample(range(len(test)), 500))`,
   stored in `data/test_ids.json` (committed). If the file exists, load it; never regenerate it.
 - **Training subsets:** `train.shuffle(seed=42).select(range(N))` with N = 10,000 (extractive)
-  and N = 5,000 (abstractive). All tuning is done on the validation split, never on test.
+  and N = 8,000 (abstractive). All tuning is done on the validation split, never on test.
 - **Output format:** `outputs/<system>.jsonl`, one line per test article:
   `{"id": 1234, "summary": "..."}`. Systems: `lead_k`, `tfidf`, `oracle`, `bilstm`, `led`.
   Extractive summaries keep sentences in article order, joined with `"\n"`.
@@ -81,17 +81,17 @@ Run every command from the repository root.
 # Measure GPU memory and speed
 python src/abstractive/check_gpu.py
 
-# Quick pipeline test, then the real training run (5,000 articles, 2,048 input tokens)
-python src/abstractive/train_led.py --train_size 200 --eval_steps 5 --output_dir checkpoints/led-test
+# Quick pipeline test, then the real training run (8,000 articles, 4,096 input tokens)
+python src/abstractive/train_led.py --train_size 200 --val_size 20 --eval_steps 5 --output_dir checkpoints/led-test
 python src/abstractive/train_led.py                       # add --resume after an interruption
 
 # Decoding sweep on 100 validation articles
-python src/abstractive/generate.py --model_dir checkpoints/led-2048-5000/final \
+python src/abstractive/generate.py --model_dir checkpoints/led-4096-8000/final \
     --split validation --n 100 --num_beams 4 --length_penalty 2.0 --score \
     --out outputs/sweep/val_b4_lp2.jsonl
 
 # Final test outputs
-python src/abstractive/generate.py --model_dir checkpoints/led-2048-5000/final \
+python src/abstractive/generate.py --model_dir checkpoints/led-4096-8000/final \
     --split test --num_beams 4 --length_penalty 2.0 --out outputs/led.jsonl
 ```
 
