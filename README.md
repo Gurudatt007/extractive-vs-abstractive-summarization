@@ -117,6 +117,11 @@ python src/extractive/predict.py                  # -> results/bilstm_k_sweep.cs
 python src/baselines.py --k <chosen k>
 ```
 
+Chosen k = 7 (best mean of ROUGE-1/2/Lsum on the 500 validation articles; see
+`results/bilstm_k_sweep.csv`). The baselines already use k = 7, so no re-run was needed.
+The BiLSTM was trained on the 9,752 training articles with at least one sentence;
+the best epoch (4 of 5) was picked by validation loss.
+
 ### Evaluation (all systems)
 
 ```bash

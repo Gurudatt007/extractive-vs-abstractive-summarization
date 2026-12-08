@@ -96,6 +96,9 @@ def quality_by_system(metrics):
     return path
 
 
+LABEL_OFFSET = {"lead_k": (-4, 9)}   # above its point, clear of TF-IDF's label
+
+
 def summac_vs_rouge2(metrics, summac):
     systems = [s for s in ORDER if s in metrics and s in summac]
     if len(systems) < 2:
@@ -107,8 +110,9 @@ def summac_vs_rouge2(metrics, summac):
         ax.scatter(x, y, s=90, zorder=3, color=st["color"],
                    edgecolors=st.get("edgecolor", "white"), linewidths=2 if s != "oracle" else 1.5,
                    hatch=st.get("hatch"))
-        ax.annotate(f"{LABEL[s]}\n{summac[s]['pct_flagged']}% flagged", (x, y), xytext=(9, -4),
-                    textcoords="offset points", fontsize=9.5, color=INK, va="top")
+        ax.annotate(f"{LABEL[s]}\n{summac[s]['pct_flagged']}% flagged", (x, y), xytext=LABEL_OFFSET.get(s, (9, -4)),
+                    textcoords="offset points", fontsize=9.5, color=INK,
+                    va="bottom" if s == "lead_k" else "top")
     ax.grid(axis="x", color=GRID, linewidth=0.8)
     ax.set_xlabel("ROUGE-2 F1 (500 test articles)")
     ax.set_ylabel("SummaC-ZS score (200 test articles)")
