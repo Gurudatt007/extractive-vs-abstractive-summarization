@@ -1,0 +1,162 @@
+{
+  "item_01": {
+    "system": "led",
+    "id": 3307
+  },
+  "item_02": {
+    "system": "led",
+    "id": 6390
+  },
+  "item_03": {
+    "system": "bilstm",
+    "id": 361
+  },
+  "item_04": {
+    "system": "led",
+    "id": 6119
+  },
+  "item_05": {
+    "system": "led",
+    "id": 2404
+  },
+  "item_06": {
+    "system": "led",
+    "id": 2001
+  },
+  "item_07": {
+    "system": "led",
+    "id": 2187
+  },
+  "item_08": {
+    "system": "bilstm",
+    "id": 2187
+  },
+  "item_09": {
+    "system": "led",
+    "id": 4450
+  },
+  "item_10": {
+    "system": "bilstm",
+    "id": 416
+  },
+  "item_11": {
+    "system": "led",
+    "id": 3531
+  },
+  "item_12": {
+    "system": "led",
+    "id": 2584
+  },
+  "item_13": {
+    "system": "led",
+    "id": 361
+  },
+  "item_14": {
+    "system": "led",
+    "id": 295
+  },
+  "item_15": {
+    "system": "bilstm",
+    "id": 569
+  },
+  "item_16": {
+    "system": "bilstm",
+    "id": 3307
+  },
+  "item_17": {
+    "system": "bilstm",
+    "id": 2769
+  },
+  "item_18": {
+    "system": "led",
+    "id": 3943
+  },
+  "item_19": {
+    "system": "bilstm",
+    "id": 1292
+  },
+  "item_20": {
+    "system": "led",
+    "id": 416
+  },
+  "item_21": {
+    "system": "bilstm",
+    "id": 3943
+  },
+  "item_22": {
+    "system": "bilstm",
+    "id": 482
+  },
+  "item_23": {
+    "system": "bilstm",
+    "id": 4450
+  },
+  "item_24": {
+    "system": "bilstm",
+    "id": 2584
+  },
+  "item_25": {
+    "system": "bilstm",
+    "id": 3531
+  },
+  "item_26": {
+    "system": "led",
+    "id": 2769
+  },
+  "item_27": {
+    "system": "bilstm",
+    "id": 295
+  },
+  "item_28": {
+    "system": "bilstm",
+    "id": 2001
+  },
+  "item_29": {
+    "system": "led",
+    "id": 482
+  },
+  "item_30": {
+    "system": "led",
+    "id": 1292
+  },
+  "item_31": {
+    "system": "led",
+    "id": 569
+  },
+  "item_32": {
+    "system": "led",
+    "id": 556
+  },
+  "item_33": {
+    "system": "led",
+    "id": 5516
+  },
+  "item_34": {
+    "system": "bilstm",
+    "id": 2404
+  },
+  "item_35": {
+    "system": "bilstm",
+    "id": 6390
+  },
+  "item_36": {
+    "system": "bilstm",
+    "id": 6119
+  },
+  "item_37": {
+    "system": "bilstm",
+    "id": 556
+  },
+  "item_38": {
+    "system": "bilstm",
+    "id": 848
+  },
+  "item_39": {
+    "system": "bilstm",
+    "id": 5516
+  },
+  "item_40": {
+    "system": "led",
+    "id": 848
+  }
+}
