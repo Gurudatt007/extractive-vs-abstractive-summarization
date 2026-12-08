@@ -26,12 +26,14 @@ NLI scoring + manual annotation).
 │   ├── abstractive/           # Gurudatt: common.py, check_gpu.py, train_led.py, generate.py
 │   ├── metrics.py             # Santosh: ROUGE, BERTScore, length stats for all systems
 │   ├── factuality.py          # Gurudatt: SummaC-ZS for all systems
-│   └── annotation.py          # Gurudatt: blinded manual annotation
+│   ├── annotation.py          # Gurudatt: blinded manual annotation
+│   ├── results_table.py       # Santosh: annotation per system + combined results table
+│   └── plots.py               # Santosh: figures for the slides and report
 ├── checkpoints/               # model weights (git-ignored)
 ├── outputs/                   # <system>.jsonl, one per system
 │   └── sweep/                 # LED decoding experiments
 ├── annotation/                # created by annotation.py
-└── results/                   # metrics.csv, summac.csv, figures
+└── results/                   # metrics.csv, summac.csv, annotation*.csv, results_table.md, figures
 ```
 
 Each person edits only their own files. Model weights and embeddings are never committed.
@@ -129,9 +131,10 @@ python src/metrics.py --systems lead_k tfidf oracle bilstm led       # -> result
 python src/factuality.py --systems lead_k tfidf oracle bilstm led    # -> results/summac.csv
 
 python src/annotation.py make --systems led bilstm --n 20            # -> annotation/
-python src/annotation.py score
+python src/annotation.py score                                       # needs annotation/key.json
 
-python src/plots.py                                                   # -> results/figures/*.png
+python src/results_table.py   # -> results/annotation_agreement.csv, annotation.csv (needs key), results_table.md
+python src/plots.py           # -> results/figures/*.png (annotation_by_system.png once annotation.csv exists)
 ```
 
 ## Status
@@ -141,9 +144,11 @@ python src/plots.py                                                   # -> resul
 - [x] `metrics.py` (all 5 systems in `results/metrics.csv`)
 - [x] Extractive: oracle labels, embeddings, BiLSTM (best epoch 4, k=7 tuned on validation)
 - [x] Abstractive: LED training, decoding sweep, test outputs
-- [ ] Factual consistency (SummaC-ZS)
-- [ ] Manual annotation (40 items, 2 annotators)
-- [ ] Results table, charts, slides
+- [x] Factual consistency (SummaC-ZS, 200 test articles: `results/summac.csv`)
+- [x] Manual annotation labels (40 items, 2 annotators): 82.5% agreement, Cohen's κ = 0.74
+- [ ] Per-system annotation counts (needs `annotation/key.json`) and adjudication of the 7 faithful-vs-minor disagreements
+- [x] Combined results table (`results/results_table.md`) and charts (`results/figures/`)
+- [ ] Slides
 
 ## References
 

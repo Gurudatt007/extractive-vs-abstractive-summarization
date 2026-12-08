@@ -7,6 +7,8 @@ Writes to results/figures/:
     quality_by_system.png   ROUGE-1/2/Lsum and BERTScore per system (one panel per metric)
     summac_vs_rouge2.png    factual consistency (SummaC) vs ROUGE-2, for systems with both
     bilstm_k_sweep.png      validation ROUGE vs k for the BiLSTM, with summary length
+    annotation_by_system.png  manual faithful/minor/major shares per system and annotator
+                              (only once src/results_table.py has written results/annotation.csv)
 """
 import csv
 import os
@@ -164,13 +166,64 @@ def k_sweep(sweep, led_words=None):
     return path
 
 
+# Ordered severity -> one neutral ramp, light to dark (hues stay reserved for the systems).
+SEVERITY = [("faithful", "Faithful", "#d4d4d4", INK), ("minor", "Minor error", "#8f8f8f", "white"),
+            ("major", "Major error", "#3a3a3a", "white")]
+
+
+def annotation_by_system(path="results/annotation.csv", agreement_path="results/annotation_agreement.csv"):
+    """100% stacked bars: share of faithful / minor / major summaries, per system and annotator."""
+    if not os.path.exists(path):
+        return None
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    who_order = {"A": 0, "B": 1, "final": 2}
+    rows.sort(key=lambda r: (ORDER.index(r["system"]), who_order.get(r["annotator"], 9)))
+    rows = rows[::-1]   # barh draws bottom-up; keep reading order top-down
+    fig, ax = plt.subplots(figsize=(8, 0.55 * len(rows) + 1.6))
+    for y, r in enumerate(rows):
+        left = 0.0
+        for col, _, color, ink in SEVERITY:
+            w = float(r[f"pct_{col}"])
+            if w:
+                ax.barh(y, w, left=left, height=0.62, color=color, edgecolor="white", linewidth=2)
+                if w >= 8:
+                    ax.text(left + w / 2, y, f"{w:.0f}%", ha="center", va="center", fontsize=9.5, color=ink)
+            left += w
+    who = {"A": "annotator A", "B": "annotator B", "final": "adjudicated"}
+    ax.set_yticks(range(len(rows)),
+                  [f"{LABEL[r['system']]} · {who.get(r['annotator'], r['annotator'])}" for r in rows])
+    ax.set_xlim(0, 100)
+    ax.set_xticks([0, 25, 50, 75, 100], ["0", "25", "50", "75", "100%"])
+    ax.grid(False)
+    ax.spines["left"].set_visible(False)
+    ax.tick_params(length=0, labelsize=9.5)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for _, _, c, _ in SEVERITY]
+    ax.legend(handles, [n for _, n, _, _ in SEVERITY], ncol=3, frameon=False, fontsize=9.5,
+              loc="lower left", bbox_to_anchor=(0, 1.0), handlelength=1.2, columnspacing=1.4)
+    n = rows[0]["n"]
+    ax.set_title(f"Manual faithfulness labels ({n} summaries per system, blind to system)",
+                 loc="left", pad=30, fontsize=13)
+    note = "Label = most severe error in the summary (see annotation/GUIDELINES.md)."
+    if os.path.exists(agreement_path):
+        with open(agreement_path, newline="") as f:
+            a = next(csv.DictReader(f))
+        note += f"\nInter-annotator agreement {float(a['agreement_pct']):.0f}%, Cohen's κ = {float(a['cohen_kappa']):.2f}."
+    fig.text(0.01, -0.02, note, fontsize=9, color=INK2, va="top")
+    out = os.path.join(OUT, "annotation_by_system.png")
+    fig.savefig(out)
+    plt.close(fig)
+    return out
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     metrics = read_csv("results/metrics.csv")
     summac = read_csv("results/summac.csv")
     sweep = read_csv("results/bilstm_k_sweep.csv")
     led_words = float(metrics["led"]["avg_words"]) if "led" in metrics else None
-    for path in [quality_by_system(metrics), summac_vs_rouge2(metrics, summac), k_sweep(sweep, led_words)]:
+    for path in [quality_by_system(metrics), summac_vs_rouge2(metrics, summac), k_sweep(sweep, led_words),
+                 annotation_by_system()]:
         if path:
             print(f"Wrote {path}")
 
