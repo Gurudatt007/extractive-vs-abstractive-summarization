@@ -1,0 +1,7 @@
+split,articles,article_words_mean,article_words_median,abstract_words_mean,abstract_words_median,compression_mean,short_articles_lt_200_words,article_sentences_mean,abstract_sentences_mean
+train (full),119924,3043,2571,202,208,16.2,3909,,
+validation (full),6633,3111,2608,203,209,16.6,40,,
+test (full),6658,3092,2596,205,213,16.5,30,,
+"train subset, extractive (10,000)",10000,3049,2546,203,210,16.1,338,100.4,7.5
+"train subset, LED (8,000)",8000,3044,2544,203,210,16.1,283,100.3,7.5
+test subset (500),500,3022,2580,205,211,15.6,3,98.6,7.5
