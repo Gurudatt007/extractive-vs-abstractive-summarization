@@ -15,6 +15,7 @@ Usage (run from the project root, after all systems have written outputs/*.jsonl
 Systems can be scored in separate runs; results/summac.csv keeps one row per system.
 """
 import argparse
+import contextlib
 import csv
 import json
 import os
@@ -27,17 +28,19 @@ from tqdm import tqdm
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "abstractive"))
-from common import get_test_ids, load_pubmed, mixed_precision_dtype  # noqa: E402
+from common import get_test_ids, inference_dtype, load_pubmed, pick_device  # noqa: E402
 
 NLI_MODEL = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
 SUBSET_SEED = 1  # same factuality subset for every system
 
 
 def split_sentences(text):
+    """NLTK sentences, with newlines treated as spaces (same splitting as metrics.py)."""
     return [s for s in nltk.sent_tokenize(text.replace("\n", " ")) if s.strip()]
 
 
 def label_index(config, name):
+    """Index of the NLI label whose name contains `name` (e.g. "entail", "contra")."""
     for idx, label in config.id2label.items():
         if name in label.lower():
             return int(idx)
@@ -45,28 +48,45 @@ def label_index(config, name):
 
 
 class SummaCZS:
-    def __init__(self, model_name=NLI_MODEL, block_size=3, batch_size=32):
+    """Zero-shot SummaC: an NLI model scores each summary sentence against the article.
+
+    block_size: number of consecutive article sentences per premise chunk.
+    device: "cuda", "mps" or "cpu" (default: best available).
+    """
+
+    def __init__(self, model_name=NLI_MODEL, block_size=3, batch_size=32, device=None):
+        self.device = device or pick_device()
         self.tok = AutoTokenizer.from_pretrained(model_name)
-        self.model = AutoModelForSequenceClassification.from_pretrained(model_name).cuda().eval()
+        self.model = AutoModelForSequenceClassification.from_pretrained(model_name).to(self.device).eval()
         self.ent = label_index(self.model.config, "entail")
         self.con = label_index(self.model.config, "contra")
         self.block_size = block_size
         self.batch_size = batch_size
-        self.dtype = mixed_precision_dtype()
+        self.dtype = inference_dtype(self.device)
 
     @torch.inference_mode()
     def _nli(self, premises, hypotheses):
+        """Class probabilities [n_pairs, n_labels] for (premise, hypothesis) pairs, in batches."""
         out = []
         for i in range(0, len(premises), self.batch_size):
             enc = self.tok(premises[i:i + self.batch_size], hypotheses[i:i + self.batch_size],
                            truncation="longest_first", max_length=512, padding=True,
-                           return_tensors="pt").to("cuda")
-            with torch.autocast("cuda", dtype=self.dtype):
+                           return_tensors="pt").to(self.device)
+            # Mixed precision only on CUDA; MPS and CPU run in fp32.
+            amp = (torch.autocast("cuda", dtype=self.dtype) if self.device == "cuda"
+                   else contextlib.nullcontext())
+            with amp:
                 logits = self.model(**enc).logits
             out.append(logits.float().softmax(-1).cpu())
         return torch.cat(out)
 
     def score(self, source, summary):
+        """Score one summary against its source article.
+
+        For every summary sentence: max over article chunks of P(entail) - P(contradict).
+        Returns the mean over sentences ("summac", -1..1), the weakest sentence, whether
+        any sentence scored below 0 ("flagged"), and the per-sentence scores.
+        """
         src = split_sentences(source)
         summ = split_sentences(summary)
         if not src or not summ:

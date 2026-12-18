@@ -4,18 +4,28 @@ __pycache__/
 .venv/
 venv/
 .ipynb_checkpoints/
+.pytest_cache/
 
 # Large files: regenerate locally, never commit
-checkpoints/
 data/*
 !data/.gitkeep
 !data/test_ids.json
 *.pt
 *.bin
 *.safetensors
+checkpoints/*
 
-# Annotation key stays local until annotation is finished (keeps it blind)
-# annotation/key.json
+# ...except the small trained BiLSTM (4.8 MB), which the demo needs
+!checkpoints/bilstm/
+checkpoints/bilstm/*
+!checkpoints/bilstm/best.pt
+
+# Built submission archive, demo outputs, LaTeX build files
+*.FinalProject.zip
+outputs/demo/
+report/*.aux
+report/*.log
+report/*.out
 
 # OS / editors
 .DS_Store

@@ -16,11 +16,10 @@ import json
 import os
 import random
 
-import torch
 from tqdm import tqdm
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-from common import add_global_attention, get_test_ids, load_pubmed, mixed_precision_dtype, quick_rouge
+from common import get_test_ids, inference_dtype, led_summarize, load_pubmed, pick_device, quick_rouge
 
 
 def main():
@@ -56,10 +55,13 @@ def main():
     # Sort by length so each batch has similar lengths (less padding, faster).
     pending.sort(key=lambda i: len(ds[i]["article"]))
 
-    dtype = mixed_precision_dtype()
+    # Runs on an NVIDIA GPU (bf16/fp16), Apple MPS or CPU (fp32); CPU is slow for 500 articles.
+    device = pick_device()
     tok = AutoTokenizer.from_pretrained(args.model_dir)
-    model = AutoModelForSeq2SeqLM.from_pretrained(args.model_dir, torch_dtype=dtype).cuda().eval()
+    model = AutoModelForSeq2SeqLM.from_pretrained(args.model_dir, torch_dtype=inference_dtype(device))
+    model = model.to(device).eval()
     model.config.use_cache = True
+    print(f"Generating on {device}")
 
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out + ".config.json", "w") as f:
@@ -69,23 +71,17 @@ def main():
         for start in tqdm(range(0, len(pending), args.batch_size), desc="Generating"):
             chunk = pending[start:start + args.batch_size]
             texts = [ds[i]["article"] for i in chunk]
-            enc = tok(texts, max_length=args.max_input_len, truncation=True,
-                      padding=True, return_tensors="pt").to("cuda")
-            with torch.inference_mode():
-                out = model.generate(
-                    input_ids=enc["input_ids"],
-                    attention_mask=enc["attention_mask"],
-                    global_attention_mask=add_global_attention(enc["input_ids"]),
-                    num_beams=args.num_beams,
-                    length_penalty=args.length_penalty,
-                    max_new_tokens=args.max_new_tokens,
-                    min_new_tokens=args.min_new_tokens,
-                    no_repeat_ngram_size=args.no_repeat_ngram_size,
-                    early_stopping=True,
-                )
-            summaries = tok.batch_decode(out, skip_special_tokens=True)
+            summaries = led_summarize(
+                model, tok, texts, device,
+                max_input_len=args.max_input_len,
+                num_beams=args.num_beams,
+                length_penalty=args.length_penalty,
+                max_new_tokens=args.max_new_tokens,
+                min_new_tokens=args.min_new_tokens,
+                no_repeat_ngram_size=args.no_repeat_ngram_size,
+            )
             for i, s in zip(chunk, summaries):
-                fout.write(json.dumps({"id": i, "summary": s.strip()}) + "\n")
+                fout.write(json.dumps({"id": i, "summary": s}) + "\n")
             fout.flush()
 
     if args.score:

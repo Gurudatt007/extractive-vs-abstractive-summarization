@@ -55,6 +55,23 @@ def mixed_precision_dtype():
     return torch.float16
 
 
+def pick_device():
+    """Best available device: an NVIDIA GPU, then Apple Silicon (MPS), then the CPU."""
+    if torch.cuda.is_available():
+        return "cuda"
+    if getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
+def inference_dtype(device):
+    """Half precision on CUDA (fast and safe there); full fp32 on MPS and CPU.
+
+    LED in fp16 can overflow on MPS, and the CPU gains nothing from half precision.
+    """
+    return mixed_precision_dtype() if device == "cuda" else torch.float32
+
+
 def add_global_attention(input_ids):
     """LED needs global attention on at least the first token (<s>)."""
     gam = torch.zeros_like(input_ids)
@@ -71,7 +88,40 @@ class LEDCollator(DataCollatorForSeq2Seq):
         return batch
 
 
+# Final decoding settings, chosen by the sweep on 100 validation articles
+# (beam 4 + length penalty 2.0 gave the best ROUGE; see the report).
+DEFAULT_DECODING = dict(
+    num_beams=4,
+    length_penalty=2.0,       # > 1 favours longer outputs; plain beam search prefers short ones
+    max_new_tokens=512,
+    min_new_tokens=100,
+    no_repeat_ngram_size=3,   # never repeat a 3-token sequence
+    early_stopping=True,
+)
+
+
+@torch.inference_mode()
+def led_summarize(model, tokenizer, texts, device, max_input_len=4096, **decoding):
+    """Summarize a batch of articles with a fine-tuned LED model.
+
+    Articles are truncated to max_input_len tokens; LED gets global attention on its
+    first token. Keyword arguments override DEFAULT_DECODING (e.g. num_beams=1).
+    Returns one summary string per input text.
+    """
+    settings = {**DEFAULT_DECODING, **decoding}
+    enc = tokenizer(texts, max_length=max_input_len, truncation=True,
+                    padding=True, return_tensors="pt").to(device)
+    out = model.generate(
+        input_ids=enc["input_ids"],
+        attention_mask=enc["attention_mask"],
+        global_attention_mask=add_global_attention(enc["input_ids"]),
+        **settings,
+    )
+    return [s.strip() for s in tokenizer.batch_decode(out, skip_special_tokens=True)]
+
+
 def make_preprocess_fn(tokenizer, max_input_len, max_target_len):
+    """Return a datasets.map function: tokenize articles (inputs) and abstracts (labels)."""
     def preprocess(batch):
         model_inputs = tokenizer(batch["article"], max_length=max_input_len, truncation=True)
         labels = tokenizer(text_target=batch["abstract"], max_length=max_target_len, truncation=True)
@@ -81,6 +131,7 @@ def make_preprocess_fn(tokenizer, max_input_len, max_target_len):
 
 
 def _split_sentences(text):
+    """Rough sentence split (regex) used only by quick_rouge during decoding sweeps."""
     return "\n".join(s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s)
 
 
