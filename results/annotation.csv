@@ -1,0 +1,5 @@
+annotator,system,n,faithful,minor,major,pct_faithful,pct_minor,pct_major
+A,bilstm,20,14,6,0,70.0,30.0,0.0
+A,led,20,1,5,14,5.0,25.0,70.0
+B,bilstm,20,11,9,0,55.0,45.0,0.0
+B,led,20,1,5,14,5.0,25.0,70.0
