@@ -29,6 +29,7 @@ NAME = {"lead_k": "Lead-7", "tfidf": "TF-IDF", "bilstm": "BiLSTM (extractive)",
 
 
 def read_labels(path):
+    """Read one annotator's labels CSV into {item: label}, keeping only valid labels."""
     if not os.path.exists(path):
         return {}
     with open(path, newline="", encoding="utf-8-sig") as f:
@@ -37,6 +38,7 @@ def read_labels(path):
 
 
 def read_rows(path):
+    """Read a per-system results CSV into {system: row}; empty dict if missing."""
     if not os.path.exists(path):
         return {}
     with open(path, newline="") as f:
@@ -44,6 +46,9 @@ def read_rows(path):
 
 
 def agreement(a, b):
+    """Agreement % and Cohen's kappa between two annotators on their shared items.
+
+    Also writes results/annotation_agreement.csv and lists the items they disagree on."""
     shared = sorted(set(a) & set(b))
     la, lb = [a[i] for i in shared], [b[i] for i in shared]
     n = len(shared)
@@ -80,6 +85,7 @@ def per_system(labels, key_path):
 
 
 def table(metrics, summac, counts, ann_row, final_name):
+    """Write results/results_table.md: every metric, SummaC and the manual labels per system."""
     systems = [s for s in ORDER if s in metrics or s in summac]
     annotated = sorted({s for (_, s) in counts})
     head = ["System", "ROUGE-1", "ROUGE-2", "ROUGE-Lsum", "BERTScore", "Words", "Novel bigrams %",

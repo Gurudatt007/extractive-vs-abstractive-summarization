@@ -56,6 +56,7 @@ def get_split_ids(split, ds=None):
 
 
 def _ensure_punkt():
+    """Download NLTK's punkt sentence tokenizer data if it is not installed yet."""
     for pkg in ("punkt", "punkt_tab"):
         try:
             nltk.data.find(f"tokenizers/{pkg}")
@@ -80,6 +81,7 @@ def tokens(text):
 
 
 def write_jsonl(path, rows):
+    """Write a list of dicts to `path`, one JSON object per line (creates the folder)."""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as f:
         for r in rows:
@@ -87,5 +89,6 @@ def write_jsonl(path, rows):
 
 
 def read_jsonl(path):
+    """Read a JSONL file into a list of dicts, skipping blank lines."""
     with open(path) as f:
         return [json.loads(line) for line in f if line.strip()]

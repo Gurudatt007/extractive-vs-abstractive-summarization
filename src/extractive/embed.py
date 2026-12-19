@@ -29,6 +29,7 @@ MAX_TOKENS = 64
 
 
 def pick_device():
+    """Best available device: CUDA, then Apple MPS, then CPU."""
     if torch.cuda.is_available():
         return "cuda"
     if torch.backends.mps.is_available():

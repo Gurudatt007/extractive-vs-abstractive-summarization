@@ -24,10 +24,14 @@ CKPT = "checkpoints/bilstm/best.pt"
 
 
 def masked_loss(loss_fn, logits, y, mask):
+    """Mean per-sentence loss over real sentences only (padding is masked out)."""
     return (loss_fn(logits, y) * mask).sum() / mask.sum()
 
 
 def run_epoch(model, loader, loss_fn, device, opt=None):
+    """One pass over the data; trains if an optimizer is given, otherwise evaluates.
+
+    Returns the mean loss per sentence."""
     model.train(opt is not None)
     total, n = 0.0, 0
     with torch.set_grad_enabled(opt is not None):

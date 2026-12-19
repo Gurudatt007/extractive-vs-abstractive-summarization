@@ -28,10 +28,12 @@ MAX_SELECTED = 7
 
 
 def ngram_counter(toks, n):
+    """Counter of the n-grams in a token list."""
     return Counter(zip(*(toks[i:] for i in range(n))))
 
 
 def f1(overlap, pred_total, ref_total):
+    """ROUGE-style F1 from the clipped n-gram overlap and the two n-gram totals."""
     if overlap == 0 or pred_total == 0 or ref_total == 0:
         return 0.0
     p, r = overlap / pred_total, overlap / ref_total
@@ -83,6 +85,7 @@ def greedy_oracle(sents, abstract, max_selected=MAX_SELECTED):
 
 
 def _work(item):
+    """Worker for multiprocessing: split one article and compute its oracle labels."""
     aid, article, abstract = item
     sents = split_sentences(article)
     return aid, sents, greedy_oracle(sents, abstract)

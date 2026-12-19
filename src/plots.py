@@ -60,6 +60,7 @@ plt.rcParams.update({
 
 
 def read_csv(path):
+    """Read a results CSV into {system (or k): row}; empty dict if the file does not exist."""
     if not os.path.exists(path):
         return {}
     with open(path, newline="") as f:
@@ -67,6 +68,7 @@ def read_csv(path):
 
 
 def quality_by_system(metrics):
+    """Bar chart: one panel per metric (ROUGE-1/2/Lsum, BERTScore), one bar per system."""
     systems = [s for s in ORDER if s in metrics]
     panels = [("rouge1", "ROUGE-1"), ("rouge2", "ROUGE-2"), ("rougeLsum", "ROUGE-Lsum"),
               ("bertscore_f1", "BERTScore F1 (rescaled)")]
@@ -102,6 +104,7 @@ LABEL_OFFSET = {"lead_k": (-4, 9)}   # above its point, clear of TF-IDF's label
 
 
 def summac_vs_rouge2(metrics, summac):
+    """Scatter plot of SummaC score against ROUGE-2 for the systems that have both."""
     systems = [s for s in ORDER if s in metrics and s in summac]
     if len(systems) < 2:
         return None
@@ -136,6 +139,7 @@ def summac_vs_rouge2(metrics, summac):
 
 
 def k_sweep(sweep, led_words=None):
+    """Line chart of validation ROUGE against k for the BiLSTM, with summary length per k."""
     if not sweep:
         return None
     ks = sorted(int(k) for k in sweep)

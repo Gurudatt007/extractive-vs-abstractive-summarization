@@ -39,11 +39,13 @@ def score_articles(model, emb, ids):
 
 
 def summarize(sents, scores, k):
+    """The k highest-scoring sentences, put back in article order and joined with newlines."""
     top = sorted(sorted(range(len(scores)), key=lambda i: -scores[i])[:k])
     return "\n".join(sents[i] for i in top)
 
 
 def build(split, model, k_values):
+    """Load a split and return its ids, sentences, BiLSTM sentence scores and reference abstracts."""
     ds = load_pubmed(split)
     ids = get_split_ids(split, ds)
     scores = score_articles(model, load_embeddings(split), ids)

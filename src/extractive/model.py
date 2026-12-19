@@ -16,6 +16,7 @@ from data import get_split_ids  # noqa: E402
 
 
 class BiLSTMRanker(nn.Module):
+    """Scores every sentence of an article; reads the sentence sequence in both directions."""
     def __init__(self, emb_dim=768, proj_dim=256, hidden=256, dropout=0.3):
         super().__init__()
         self.proj = nn.Linear(emb_dim, proj_dim)
@@ -48,6 +49,7 @@ def load_split(split, emb):
 
 
 def collate(batch):
+    """Pad a batch of articles to the longest one; returns ids, x, y, lengths and a padding mask."""
     ids = [b[0] for b in batch]
     x = pad_sequence([b[1].float() for b in batch], batch_first=True)
     y = pad_sequence([b[2] for b in batch], batch_first=True)

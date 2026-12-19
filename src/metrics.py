@@ -33,6 +33,7 @@ CSV_PATH = "results/metrics.csv"
 
 
 def prep_for_rouge(text):
+    """One sentence per line (newlines -> spaces, nltk.sent_tokenize), as ROUGE-Lsum expects."""
     return "\n".join(nltk.sent_tokenize(text.replace("\n", " ")))
 
 
@@ -50,6 +51,7 @@ def rouge(preds, refs):
 
 
 def bertscore(preds, refs, batch_size):
+    """Mean BERTScore F1 x 100 (roberta-large, rescaled with baseline) on the best available device."""
     import torch
     from bert_score import score
 
@@ -62,10 +64,14 @@ def bertscore(preds, refs, batch_size):
 
 
 def ngrams(toks, n):
+    """List of the n-grams (as tuples) in a token list."""
     return list(zip(*(toks[i:] for i in range(n))))
 
 
 def style_stats(summary, article):
+    """Length, compression, trigram repetition (%) and novel bigrams (%) for one summary.
+
+    Values that are undefined for an empty summary are None, so mean() can skip them."""
     s_toks, a_toks = tokens(summary), tokens(article)
     words = len(summary.split())
     out = {"words": words,
@@ -88,11 +94,15 @@ def style_stats(summary, article):
 
 
 def mean(values):
+    """Mean of the values that are not None (NaN if there are none)."""
     values = [v for v in values if v is not None]
     return sum(values) / len(values) if values else float("nan")
 
 
 def evaluate(system, ds, test_ids, use_bertscore, batch_size):
+    """Score outputs/<system>.jsonl on the shared test IDs; returns one CSV row as a dict.
+
+    Returns None (and prints a warning) if any test ID is missing from the file."""
     preds = {r["id"]: r["summary"] for r in read_jsonl(f"outputs/{system}.jsonl")}
     missing = [i for i in test_ids if i not in preds]
     if missing:

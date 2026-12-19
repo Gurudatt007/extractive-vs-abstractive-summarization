@@ -25,10 +25,12 @@ from data import get_split_ids, get_test_ids, load_pubmed, split_sentences, writ
 
 
 def lead_k(sents, k):
+    """Lead-k baseline: the first k sentences of the article."""
     return sents[:k]
 
 
 def fit_tfidf():
+    """Fit a TF-IDF vectorizer (English stop words removed) on the 10,000 extractive training articles."""
     train = load_pubmed("train")
     ids = get_split_ids("train", train)
     articles = train.select(ids)["article"]
@@ -38,6 +40,7 @@ def fit_tfidf():
 
 
 def tfidf_select(sents, article, vec, k):
+    """Return the k sentences most similar (cosine) to the whole article's TF-IDF vector, in article order."""
     if len(sents) <= k:
         return sents
     s_mat = vec.transform(sents)            # rows are L2-normalised, so dot = cosine
