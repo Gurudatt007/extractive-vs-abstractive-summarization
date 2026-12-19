@@ -15,7 +15,6 @@ import zipfile
 NAME = "Team112.FinalProject"
 REQUIRED = [
     "demo.py", "README.md", "requirements.txt",
-    "report/Team112_Final_Report.pdf",
     "checkpoints/bilstm/best.pt",
     "examples/article_5434.txt", "examples/reference_5434.txt",
     "data/test_ids.json", "outputs/led.jsonl", "outputs/bilstm.jsonl", "results/metrics.csv",
@@ -36,6 +35,9 @@ def include(path):
 
 def main():
     missing = [f for f in REQUIRED if not os.path.exists(f)]
+    # The final report: any PDF in report/ (e.g. report/Team112_Final_Report.pdf).
+    if not (os.path.isdir("report") and any(f.lower().endswith(".pdf") for f in os.listdir("report"))):
+        missing.append("report/<final report>.pdf")
     if missing:
         sys.exit("Missing required files (see README.md, 'Before submitting'):\n  " + "\n  ".join(missing))
 

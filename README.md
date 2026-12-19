@@ -11,7 +11,7 @@ We compare two neural approaches to summarizing PubMed research articles:
 
 Both are evaluated on the same 500 test articles with ROUGE, BERTScore, length/style statistics,
 SummaC-style factual consistency and a blinded manual faithfulness annotation (κ = 0.74).
-The full write-up is `report/Team112_Final_Report.pdf`.
+The full write-up is the PDF in `report/`.
 
 | System | R-1 | R-2 | R-Lsum | BERTScore | SummaC | Major errors (human) |
 |---|---|---|---|---|---|---|
@@ -70,7 +70,7 @@ takes a few minutes (use `--skip_led` for a fast check).
 ├── demo.py                     # standalone demo: both systems + evaluation on one article
 ├── README.md                   # this user manual
 ├── requirements.txt
-├── report/                     # final report (PDF) and its LaTeX source and figures
+├── report/                     # final report (PDF)
 ├── examples/                   # article 5434 and its reference abstract, for the demo
 ├── checkpoints/bilstm/best.pt  # trained BiLSTM ranker (4.8 MB); LED is on the Hugging Face Hub
 ├── data/test_ids.json          # the 500 shared test article indices
@@ -188,4 +188,5 @@ python src/plots.py                                                  # -> result
 4. `python demo.py --id 5434` runs, then copy `outputs/demo/article_5434.txt` and
    `outputs/demo/reference_5434.txt` into `examples/`.
 5. `python demo.py --text_file examples/article_5434.txt --reference_file examples/reference_5434.txt` runs.
-6. `python make_submission.py` writes `Team112.FinalProject.zip`.
+6. The final report PDF is in `report/`.
+7. `python make_submission.py` writes `Team112.FinalProject.zip`.
